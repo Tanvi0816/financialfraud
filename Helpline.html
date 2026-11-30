@@ -103,6 +103,7 @@ footer{padding:24px 0;color:var(--mute);font-size:.85rem}
 <label for="f7">What happened, in your words</label><textarea id="f7"></textarea>
 <p><button class="p" id="mk">Make summary</button> <button id="cp">Copy</button> <button id="wa">Share on WhatsApp</button> <button class="p" id="saveRep">Save to Dashboard</button></p>
 <div id="repStatus" style="font-size:.88rem;margin:6px 0"></div>
+<textarea id="out" readonly aria-label="Complaint summary"></textarea>
 </section>
 
 <section id="police"><h2>Nearest cyber police</h2>
@@ -277,7 +278,15 @@ function draw(box,admin){
       const b=mk("button",null,"Remove");
       b.onclick=async()=>{
         if(useSb()&&a.id&&Auth.can("alerts:write")){
-          try{await Auth.db().from("alerts").update({active:false}).eq("id",a.id)}catch(err){}
+          const msg=$("#aMsg");
+          msg.textContent="";
+          try{
+            const {error}=await Auth.db().from("alerts").update({active:false}).eq("id",a.id);
+            if(error)throw error;
+          }catch(err){
+            msg.textContent="Could not remove alert from the database: "+(err.message||"unknown error");
+            return;
+          }
         }
         alerts.splice(i,1);save();
       };

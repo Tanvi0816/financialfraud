@@ -325,28 +325,35 @@ $('#watchDemo').onclick=()=>openModal('How CyberSafe Delhi Works',`
 
 // Dashboard & Safety Assistant modal
 async function openDash(focusChat){
-  let rows='', repRows='';
-  try{
-    const u=window.Auth&&Auth.user();
-    if(u&&u.role!=='guest'&&window.CS_CONFIG.MODE==='supabase'){
-      const {data}=await Auth.db().from('quiz_attempts').select('category,score,total,risk_level,created_at').eq('user_id',u.id).order('created_at',{ascending:false}).limit(5);
+  let rows='', repRows='', quizLoadError='', reportsLoadError='';
+  const u=window.Auth&&Auth.user();
+  if(u&&u.role!=='guest'&&window.CS_CONFIG.MODE==='supabase'){
+    try{
+      const {data,error}=await Auth.db().from('quiz_attempts').select('category,score,total,risk_level,created_at').eq('user_id',u.id).order('created_at',{ascending:false}).limit(5);
+      if(error)throw error;
       if(data&&data.length) rows=data.map(r=>`<div class="dash-row"><span><b>${r.category}</b> (${r.risk_level||''})</span><span>${r.score}/${r.total}</span></div>`).join('');
-      const {data:reps}=await Auth.db().from('fraud_reports').select('id,fraud_type,status,created_at').eq('user_id',u.id).order('created_at',{ascending:false}).limit(5);
+    }catch(e){quizLoadError=e.message||'unknown error';}
+    try{
+      const {data:reps,error}=await Auth.db().from('fraud_reports').select('id,fraud_type,status,created_at').eq('user_id',u.id).order('created_at',{ascending:false}).limit(5);
+      if(error)throw error;
       if(reps&&reps.length) repRows=reps.map(r=>`<div class="dash-row"><span><b>#${r.id} · ${r.fraud_type}</b> (${r.status||'new'})</span><span>${(r.created_at||'').slice(0,10)}</span></div>`).join('');
-    }
-  }catch(e){}
-  if(!rows){
+    }catch(e){reportsLoadError=e.message||'unknown error';}
+  }
+  if(!rows&&!quizLoadError){
     try{
       const h=JSON.parse(localStorage.getItem('cs_quiz_history')||'[]').slice(0,5);
       if(h.length) rows=h.map(r=>`<div class="dash-row"><span><b>${r.category}</b> (${r.risk_level||''})</span><span>${r.score}/${r.total}</span></div>`).join('');
     }catch(e){}
   }
-  if(!repRows){
+  if(!repRows&&!reportsLoadError){
     try{
       const rh=JSON.parse(localStorage.getItem('cs_reports')||'[]').slice(0,5);
       if(rh.length) repRows=rh.map(r=>`<div class="dash-row"><span><b>${r.fraud_type}</b></span><span>${(r.created_at||'').slice(0,10)}</span></div>`).join('');
     }catch(e){}
   }
+  const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  if(quizLoadError) rows=`<p style="color:#b91c1c;font-size:14px">Could not load quiz scores from Supabase: ${escapeHtml(quizLoadError)}</p>`;
+  if(reportsLoadError) repRows=`<p style="color:#b91c1c;font-size:14px">Could not load saved reports from Supabase: ${escapeHtml(reportsLoadError)}</p>`;
   openModal('Dashboard & Safety Assistant',`
     <div><b>Recent Quiz Scores</b>${rows||'<p style="color:#475569;font-size:14px">No quiz attempts yet. <a href="quiz.html" style="color:#2563eb;text-decoration:underline">Take a quiz →</a></p>'}</div>
     <hr style="border:0;border-top:1px solid #e2e8f0;margin:14px 0">

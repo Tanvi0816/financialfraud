@@ -20,7 +20,12 @@ http
     const clean = (req.url || "/").split("?")[0];
     const rel = clean === "/" ? "index.html" : clean.replace(/^\/+/, "");
     const full = path.resolve(ROOT, rel);
-    if (!full.startsWith(ROOT) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
+    const withinRoot = full === ROOT || full.startsWith(ROOT + path.sep);
+    if (!withinRoot) {
+      res.writeHead(403);
+      return res.end("Forbidden");
+    }
+    if (!fs.existsSync(full) || fs.statSync(full).isDirectory()) {
       res.writeHead(404);
       return res.end("Not found");
     }
