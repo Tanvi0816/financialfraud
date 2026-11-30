@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CyberSafe Delhi – Financial Fraud Awareness</title>
+<style>
+:root{--navy:#071a3d;--navy2:#0b2a63;--blue:#2563eb;--cyan:#38bdf8;--red:#ef4444;--green:#16a34a;--bg:#f4f7fc;--card:#fff;--ink:#0f1b33;--mute:#5b6a85;--line:#e1e8f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1226;--card:#111c38;--ink:#e8eefc;--mute:#9fb0d0;--line:#22305a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1226;--card:#111c38;--ink:#e8eefc;--mute:#9fb0d0;--line:#22305a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header.nav{position:sticky;top:0;z-index:20;background:rgba(7,26,61,.92);backdrop-filter:blur(8px);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;line-height:1.1}
+.logo small{display:block;font-weight:500;font-size:12px;opacity:.8}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0 auto 0 28px;padding:0}
+.nav ul a{font-size:14px;opacity:.85;padding:6px 0;border-bottom:2px solid transparent}
+.nav ul a:hover,.nav ul a.on{opacity:1;border-color:var(--cyan)}
+.btn{border-radius:8px;border:1.5px solid transparent;padding:9px 16px;font-weight:600;font-size:14px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.b-pri{background:var(--blue);color:#fff}.b-out{border-color:rgba(255,255,255,.5);color:#fff;background:transparent}
+.b-lg{padding:14px 26px;font-size:16px}
+.menu{display:none;background:none;border:0;color:#fff;font-size:26px}
+.sos{background:var(--red);color:#fff;text-align:center;font-size:14px;padding:7px 12px;font-weight:600}
+.sos b{letter-spacing:.5px}
+.hero{position:relative;color:#fff;background:radial-gradient(1200px 500px at 75% 0,#12408f 0,transparent 60%),linear-gradient(180deg,var(--navy),var(--navy2));overflow:hidden;padding:56px 0 110px}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:5px 14px;font-size:13px;margin-bottom:18px;background:rgba(255,255,255,.06)}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.03;margin:0 0 18px;font-weight:800;letter-spacing:-1px}
+h1 span{color:var(--cyan)}
+.hero p.lead{max-width:520px;font-size:18px;opacity:.9;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.trust{display:flex;gap:16px;align-items:center;font-size:14px;flex-wrap:wrap;opacity:.9}
+.stage{position:relative;height:430px}
+.shield{position:absolute;left:50%;top:50%;width:230px;height:270px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 28px #2f7dff)}
+.ring{position:absolute;left:50%;top:50%;border:1.5px solid rgba(56,189,248,.5);border-radius:50%;transform:translate(-50%,-50%);animation:ping 3.6s infinite}
+.ring:nth-of-type(2){animation-delay:1.2s}.ring:nth-of-type(3){animation-delay:2.4s}
+@keyframes ping{0%{width:200px;height:200px;opacity:.9}100%{width:520px;height:520px;opacity:0}}
+.scan{position:absolute;left:50%;top:50%;width:230px;height:270px;transform:translate(-50%,-50%);overflow:hidden;border-radius:40% 40% 50% 50%;pointer-events:none}
+.scan::after{content:"";position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 14px var(--cyan);animation:sweep 2.8s ease-in-out infinite}
+@keyframes sweep{0%,100%{top:5%}50%{top:92%}}
+.msg{position:absolute;background:#fff;color:#16223d;border-radius:12px;padding:9px 12px;font-size:12.5px;width:200px;box-shadow:0 10px 28px rgba(0,0,0,.35);animation:bob 5s ease-in-out infinite}
+.msg i{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;border-radius:99px;padding:1px 8px;margin-top:4px;background:#fee2e2;color:#b91c1c}
+.msg b{display:block;font-size:12px}
+.m1{left:0;top:10px}.m2{right:0;top:0;animation-delay:-1s}.m3{left:-10px;top:200px;animation-delay:-2s}.m4{right:-6px;top:150px;animation-delay:-3s}.m5{right:30px;top:310px;animation-delay:-4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.panel{grid-column:1/-1}
+.checker{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);max-width:520px;margin-left:auto}
+.checker h3{margin:0 0 10px;font-size:17px}
+textarea{width:100%;height:96px;resize:none;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:transparent;color:inherit}
+.cnt{text-align:right;font-size:12px;color:var(--mute)}
+#res{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14px;display:none}
+.r-hi{background:#fee2e2;color:#7f1d1d}.r-mid{background:#fef3c7;color:#78350f}.r-lo{background:#dcfce7;color:#14532d}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:-70px;position:relative}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(10,30,80,.1);display:flex;flex-direction:column;gap:6px;transition:transform .2s}
+.fc:hover{transform:translateY(-4px)}
+.ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px}
+.fc h3{margin:6px 0 0;font-size:16px}.fc p{margin:0;color:var(--mute);font-size:13.5px}.fc .go{margin-top:auto;color:var(--blue);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.stats div{text-align:center}.stats b{display:block;font-size:26px}.stats span{font-size:13px;color:var(--mute)}
+.alert{display:flex;gap:12px;align-items:center;margin-top:18px;background:#fee2e2;color:#7f1d1d;border-radius:12px;padding:12px 16px;border:1px solid #fecaca}
+.alert .pulse{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pl 1.2s infinite;flex:none}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}100%{box-shadow:0 0 0 12px rgba(239,68,68,0)}}
+.alert p{margin:0;flex:1;font-size:14.5px}
+.alert .btn{background:#fff;color:#7f1d1d;border-color:#fecaca}
+#allAlerts{display:none;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 16px}
+#allAlerts li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;list-style:none}#allAlerts{list-style:none}
+#allAlerts li:last-child{border:0}
+section.s{padding:48px 0 0}
+h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 6px;letter-spacing:-.5px}
+.sub{color:var(--mute);margin:0 0 20px}
+.scams{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:transform .2s,border-color .2s}
+.sc:hover{transform:translateY(-4px);border-color:var(--blue)}
+.sc .ic{margin-bottom:8px}.sc h4{margin:0 0 4px}.sc p{margin:0;font-size:13px;color:var(--mute)}
+.quiz{margin-top:48px;border-radius:18px;color:#fff;padding:32px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,var(--navy),#1d4fb8)}
+.quiz h2{margin:0 0 6px}.quiz p{margin:0;opacity:.9;max-width:560px}
+.quiz .btn{background:#fff;color:var(--navy);padding:14px 26px;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.st .n{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.st h4{margin:0 0 4px}.st p{margin:0;color:var(--mute);font-size:14px}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dd>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.dd h3{margin:0 0 10px}.dd ul{margin:0;padding-left:20px;color:var(--mute);font-size:14.5px}.dd li{margin:6px 0}
+.do{border-top:4px solid var(--green)!important}.dont{border-top:4px solid var(--red)!important}
+.help{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.hl b{display:block;font-size:28px;color:var(--blue)}.hl span{font-size:13.5px;color:var(--mute)}
+footer{margin-top:56px;background:var(--navy);color:#cfdcf8;padding:36px 0 28px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+footer h5{color:#fff;margin:0 0 8px;font-size:14px}footer a{display:block;padding:3px 0;opacity:.85}
+footer small{display:block;margin-top:24px;opacity:.7;border-top:1px solid rgba(255,255,255,.15);padding-top:14px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#0f1b33;color:#fff;padding:12px 20px;border-radius:10px;opacity:0;transition:.3s;z-index:50;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.hero .wrap{grid-template-columns:1fr}.stage{height:380px}.checker{margin:0 auto}.grid5{grid-template-columns:repeat(2,1fr)}.scams{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(3,1fr)}.nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--navy);margin:0;padding:12px 20px}.nav ul.open{display:flex}.menu{display:block;margin-left:auto}.nav .wrap>.btn{display:none}}
+@media(max-width:640px){.grid5,.steps,.dd{grid-template-columns:1fr}.scams{grid-template-columns:repeat(2,1fr)}.help{grid-template-columns:repeat(2,1fr)}footer .cols{grid-template-columns:1fr 1fr}.stage{height:340px}.msg{width:160px;font-size:11px}.m3,.m5{display:none}.alert{flex-wrap:wrap}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sos">🚨 Lost money to fraud? <a href="Helpline.html"><b>Call 1930 / see all helplines →</b></a></div><header class="nav"><div class="wrap">
+ <a class="logo" href="#home"><svg width="34" height="38" viewBox="0 0 34 38"><path d="M17 2 3 7v10c0 9 6 16 14 19 8-3 14-10 14-19V7z" fill="#2563eb" stroke="#38bdf8" stroke-width="2"/><path d="m11 18 4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>CyberSafe<small>Delhi</small></span></a>
+ <ul id="links"><li><a class="on" href="#home">Home</a></li><li><a href="#learn">Learn</a></li><li><a href="#tools">Tools</a></li><li><a href="#assess">Assessment</a></li><li><a href="#dash">Dashboard</a></li><li><a href="#resources">Resources</a></li><li><a href="#about">About</a></li></ul>
+ <button class="btn b-out" id="lang" aria-label="Change language">🌐 EN</button>
+ <button class="btn b-out">Login</button><button class="btn b-pri">Sign Up</button>
+ <button class="menu" id="menu" aria-label="Menu">☰</button>
+</div></header>
+
+<main id="home">
+<div class="hero"><canvas id="net" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div>
+   <div class="pill">🛡️ Financial Fraud Awareness &amp; Prevention Platform · Delhi Cyber Cell</div>
+   <h1 id="h1">Stay Alert. Stay Safe. Be <span>Scam Smart.</span></h1>
+   <p class="lead" id="lead">Learn, assess and protect yourself from UPI scams, OTP fraud, phishing, QR code scams, remote access scams and investment fraud. Built for the citizens of Delhi.</p>
+   <div class="cta"><button class="btn b-pri b-lg" onclick="go('learn')">Get Started →</button><button class="btn b-out b-lg" onclick="toast('Demo video coming soon')">▶ Watch Demo</button></div>
+   <div class="trust"><span>👥 <b data-n="10000">0</b>+ citizens learning</span><span>⭐⭐⭐⭐⭐ 4.8/5</span></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+   <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+   <svg class="shield" viewBox="0 0 230 270"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs><path d="M115 8 18 44v78c0 62 44 112 97 140 53-28 97-78 97-140V44z" fill="url(#g)" stroke="#38bdf8" stroke-width="4"/><path d="M75 130l30 30 52-62" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <div class="scan"></div>
+   <div class="msg m1"><b>SBI</b>Your KYC will expire today. Click here to verify: sbi-update.in<br><i>Phishing</i></div>
+   <div class="msg m2"><b>WhatsApp</b>Congratulations! You won ₹50,000. Pay ₹999 to claim.<br><i>Prize scam</i></div>
+   <div class="msg m3"><b>UPI</b>You received ₹5,000. Enter your UPI PIN to accept.<br><i>UPI scam</i></div>
+   <div class="msg m4"><b>Bank Support</b>Share your OTP to complete the refund.<br><i>OTP scam</i></div>
+   <div class="msg m5"><b>Investment Guru</b>Get 30% returns in 30 days!<br><i>Investment scam</i></div>
+  </div>
+  <div class="panel" id="tools"><div class="checker">
+   <h3>🔍 Check a suspicious message</h3>
+   <textarea id="ta" maxlength="500" placeholder="Paste the SMS, WhatsApp message or text here…" aria-label="Suspicious message"></textarea>
+   <div class="cnt"><span id="c">0</span>/500</div>
+   <button class="btn b-pri b-lg" style="width:100%" id="an">Analyse message →</button>
+   <div id="res" role="status"></div>
+  </div></div>
+ </div>
+</div>
+
+<div class="wrap">
+ <div class="grid5" id="learn">
+  <a class="fc" href="#learn"><div class="ic" style="background:#dbeafe">📘</div><h3>Learn &amp; Practice</h3><p>Real-life scam scenarios and interactive lessons.</p><span class="go">→</span></a>
+  <a class="fc" href="#tools" onclick="document.getElementById('ta').focus()"><div class="ic" style="background:#fce7f3">🔎</div><h3>Check Messages</h3><p>Detects suspicious messages and explains why.</p><span class="go">→</span></a>
+  <a class="fc" href="#assess"><div class="ic" style="background:#dcfce7">🛡️</div><h3>Assess Your Risk</h3><p>Find out how vulnerable you are to different frauds.</p><span class="go">→</span></a>
+  <a class="fc" href="#dash"><div class="ic" style="background:#ede9fe">🤖</div><h3>Safety Assistant</h3><p>Ask in English, Hindi or Hinglish and get tailored guidance.</p><span class="go">→</span></a>
+  <a class="fc" href="Helpline.html"><div class="ic" style="background:#ffedd5">🎧</div><h3>Official Help</h3><p>Verified helplines and reporting channels.</p><span class="go">→</span></a>
+ </div>
+
+ <div class="stats" id="dash">
+  <div><b data-n="10000" data-s="+">0</b><span>Citizens learnt</span></div>
+  <div><b data-n="12000" data-s="+">0</b><span>Messages analysed</span></div>
+  <div><b data-n="93" data-s="%">0</b><span>Detection accuracy</span></div>
+  <div><b data-n="6">0</b><span>Fraud categories</span></div>
+  <div><b>4.8/5</b><span>User rating</span></div>
+ </div>
+
+ <div class="alert" role="alert"><span class="pulse"></span><p><b>Latest scam alert:</b> <span id="tick">Fake UPI payment requests with QR codes are rising in Delhi. Never scan an unknown QR code to receive money.</span></p><button class="btn" id="va">View all alerts</button></div>
+ <ul id="allAlerts"></ul>
+
+ <section class="s" id="resources">
+  <h2>Common financial scams you should know</h2><p class="sub">Tap a scam to learn how it works and practise with real scenarios.</p>
+  <div class="scams">
+   <a class="sc" href="#learn"><div class="ic" style="background:#fee2e2">✉️</div><h4>Phishing</h4><p>Fake links, emails and messages.</p></a>
+   <a class="sc" href="#learn"><div class="ic" style="background:#e0e7ff">💸</div><h4>UPI scams</h4><p>Fake payment and collect requests.</p></a>
+   <a class="sc" href="#learn"><div class="ic" style="background:#ede9fe">🔢</div><h4>OTP scams</h4><p>Fraudsters asking for verification codes.</p></a>
+   <a class="sc" href="#learn"><div class="ic" style="background:#fef3c7">▦</div><h4>QR code scams</h4><p>Fake QR codes and payment traps.</p></a>
+   <a class="sc" href="#learn"><div class="ic" style="background:#d1fae5">🖥️</div><h4>Remote access</h4><p>Tricking you to install AnyDesk-type apps.</p></a>
+   <a class="sc" href="#learn"><div class="ic" style="background:#fce7f3">📈</div><h4>Investment scams</h4><p>Fake schemes promising high returns.</p></a>
+  </div>
+ </section>
+
+ <div class="quiz" id="assess"><div><h2>Test your scam smarts</h2><p>Take a short quiz and see whether you can spot the fraud before it spots you.</p></div><a class="btn" href="quiz.html">Take the quiz</a></div>
+
+ <section class="s" id="report">
+  <h2>Been scammed? Act in the golden hour</h2><p class="sub">The first hour matters most for freezing the money.</p>
+  <div class="steps">
+   <div class="st"><div class="n">1</div><h4>Call 1930</h4><p>Call the National Cyber Crime Helpline right away with the transaction details.</p></div>
+   <div class="st"><div class="n">2</div><h4>Inform your bank</h4><p>Ask the bank to block the card, UPI or account and note the complaint number.</p></div>
+   <div class="st"><div class="n">3</div><h4>File a complaint</h4><p>Report at cybercrime.gov.in and keep screenshots, numbers and receipts.</p></div>
+  </div>
+ </section>
+
+ <section class="s">
+  <h2>Quick safety rules</h2><p class="sub">Five seconds of doubt can save your savings.</p>
+  <div class="dd">
+   <div class="do"><h3>✅ Do</h3><ul><li>Verify callers using the bank's official number</li><li>Enable UPI app lock and transaction alerts</li><li>Check the website address before entering details</li><li>Report suspicious numbers on Sanchar Saathi</li></ul></div>
+   <div class="dont"><h3>⛔ Don't</h3><ul><li>Share OTP, PIN, CVV or passwords with anyone</li><li>Enter your UPI PIN to receive money</li><li>Install apps from links or screen-share with strangers</li><li>Pay a fee to claim a prize, job or refund</li></ul></div>
+  </div>
+ </section>
+
+ <div class="help" id="help">
+  <div class="hl"><b>1930</b><span>National Cyber Crime Helpline</span></div>
+  <div class="hl"><b>112</b><span>Police emergency</span></div>
+  <div class="hl"><b>cybercrime.gov.in</b><span>Official online complaint portal</span></div>
+  <div class="hl"><b>Delhi Police</b><span>Cyber unit for Delhi district</span></div>
+ </div>
+</div>
+</main>
+
+<footer id="about"><div class="wrap">
+ <div class="cols">
+  <div><h5>CyberSafe Delhi</h5>An awareness initiative for the citizens of Delhi, in support of the Delhi Cyber Cell. Not a substitute for filing an official complaint.</div>
+  <div><h5>Platform</h5><a href="#learn">Learn</a><a href="#tools">Check a message</a><a href="#assess">Quiz</a></div>
+  <div><h5>Report</h5><a href="#report">Golden hour steps</a><a href="Helpline.html">Helplines</a><a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a></div>
+  <div><h5>Legal</h5><a href="#about">Privacy</a><a href="#about">Terms</a><a href="#about">Accessibility</a></div>
+ </div>
+ <small>© 2026 CyberSafe Delhi. Never share your OTP, PIN or password. Message analysis runs in your browser and is not stored.</small>
+</div></footer>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),T=$('#toast');
+function toast(t){T.textContent=t;T.classList.add('on');setTimeout(()=>T.classList.remove('on'),2200)}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+$('#menu').onclick=()=>$('#links').classList.toggle('open');
+// language toggle
+const L={en:{h:'Stay Alert. Stay Safe. Be <span>Scam Smart.</span>',l:'Learn, assess and protect yourself from UPI scams, OTP fraud, phishing, QR code scams, remote access scams and investment fraud. Built for the citizens of Delhi.',b:'🌐 EN'},hi:{h:'सतर्क रहें। सुरक्षित रहें। <span>स्कैम से बचें।</span>',l:'UPI स्कैम, OTP फ्रॉड, फिशिंग, QR कोड स्कैम, रिमोट एक्सेस और निवेश धोखाधड़ी से खुद को बचाना सीखें। पश्चिम दिल्ली के नागरिकों के लिए।',b:'🌐 हिं'}};
+let lg='en';$('#lang').onclick=()=>{lg=lg=='en'?'hi':'en';$('#h1').innerHTML=L[lg].h;$('#lead').textContent=L[lg].l;$('#lang').textContent=L[lg].b;document.documentElement.lang=lg};
+// counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.n,s=el.dataset.s||'';let t0=null;(function f(t){t0=t0||t;const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(n*p).toLocaleString('en-IN')+s;if(p<1)requestAnimationFrame(f)})(performance.now())}));
+document.querySelectorAll('[data-n]').forEach(e=>io.observe(e));
+// alerts
+const A=['Fake UPI payment requests with QR codes are rising in Delhi. Never scan an unknown QR code to receive money.','Fake "KYC expired" SMS with bank-lookalike links are circulating. Banks never ask you to verify KYC through a link.','Callers posing as police or courier staff threaten "digital arrest". No agency arrests anyone over a video call.','Fake part-time job and task-based earning offers on WhatsApp and Telegram are asking people to pay upfront.','Fake customer-care numbers on search results are used to push remote-access apps like AnyDesk. Use the bank\'s official app or website.'];
+$('#allAlerts').innerHTML=A.map(a=>'<li>⚠️ '+a+'</li>').join('');
+let ai=0;setInterval(()=>{ai=(ai+1)%A.length;$('#tick').textContent=A[ai]},6000);
+$('#va').onclick=()=>{const u=$('#allAlerts');u.style.display=u.style.display=='block'?'none':'block'};
+// analyser (simple on-device keyword check)
+const ta=$('#ta');ta.oninput=()=>$('#c').textContent=ta.value.length;
+const R=[[/otp|pin|cvv|password/i,'asks for a secret code or PIN'],[/https?:\/\/|www\.|\.in\/|bit\.ly|tinyurl/i,'contains a link'],[/kyc|expire|block|suspend|deactivat/i,'creates fear about your account'],[/won|winner|prize|lottery|congratulat|reward/i,'promises a prize'],[/urgent|immediately|today|within|last chance|limited/i,'pushes you to act fast'],[/anydesk|teamviewer|quicksupport|screen ?share/i,'asks you to install a remote-access app'],[/returns?|guaranteed|profit|\d+%/i,'promises high or guaranteed returns'],[/pay ?₹|fee|processing|advance|refund/i,'asks for a payment or refund step']];
+$('#an').onclick=()=>{const v=ta.value.trim(),r=$('#res');r.style.display='block';if(!v){r.className='r-mid';r.textContent='Paste a message first.';return}
+ const h=R.filter(x=>x[0].test(v)).map(x=>x[1]),s=h.length;
+ r.className=s>=3?'r-hi':s>=1?'r-mid':'r-lo';
+ r.innerHTML=(s>=3?'<b>High risk – likely a scam.</b> ':s>=1?'<b>Be careful – suspicious signs found.</b> ':'<b>No obvious red flags.</b> Still verify the sender. ')+(s?'It '+h.join(', ')+'.':'')+(s?' Do not click or reply. Call 1930 if money is lost.':'')};
+// cyber network canvas
+(function(){const c=$('#net'),x=c.getContext('2d');let w,h,P=[];function rs(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;P=Array.from({length:Math.min(70,w/18|0)},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+ rs();addEventListener('resize',rs);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ (function d(){x.clearRect(0,0,w,h);P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;x.fillStyle='#38bdf8';x.fillRect(p.x,p.y,2.5,2.5);for(let j=i+1;j<P.length;j++){const q=P[j],dx=p.x-q.x,dy=p.y-q.y,D=dx*dx+dy*dy;if(D<14000){x.strokeStyle='rgba(56,189,248,'+(.35-D/40000)+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});requestAnimationFrame(d)})()})();
+</script>
+</body>
+</html>

@@ -1,0 +1,3477 @@
+{
+  "project": "CyberSafe Delhi",
+  "purpose": "Financial fraud vulnerability assessment and prevention",
+  "version": "1.0",
+  "assessment_config": {
+    "questions_per_category": 20,
+    "stages": [
+      {
+        "id": "basic",
+        "name": "Basic",
+        "question_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "questions": 7
+      },
+      {
+        "id": "moderate",
+        "name": "Moderate",
+        "question_numbers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "questions": 7
+      },
+      {
+        "id": "advanced",
+        "name": "Advanced",
+        "question_numbers": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "questions": 6
+      }
+    ],
+    "scoring": {
+      "points_per_correct_answer": 1,
+      "points_per_wrong_answer": 0,
+      "max_score": 20,
+      "percentage_formula": "(correct_answers / total_questions) * 100",
+      "risk_levels": [
+        {
+          "min_percentage": 0,
+          "max_percentage": 39,
+          "label": "High Vulnerability"
+        },
+        {
+          "min_percentage": 40,
+          "max_percentage": 69,
+          "label": "Moderate Vulnerability"
+        },
+        {
+          "min_percentage": 70,
+          "max_percentage": 100,
+          "label": "Low Vulnerability"
+        }
+      ],
+      "category_score_formula": "(category_correct / 20) * 100"
+    },
+    "behavior": {
+      "show_one_question_at_a_time": true,
+      "check_answer_immediately": true,
+      "show_explanation_after_answer": true,
+      "disable_answer_after_submission": true,
+      "allow_next_question_after_answer": true,
+      "show_progress": true,
+      "show_current_score": true,
+      "show_final_score": true,
+      "show_category_breakdown": true,
+      "allow_retry": true
+    }
+  },
+  "categories": [
+    {
+      "id": "phishing",
+      "name": "Phishing",
+      "totalQuestions": 20,
+      "stages": {
+        "basic": {
+          "questionCount": 7,
+          "questions": [
+            {
+              "id": "phishing_01",
+              "number": 1,
+              "category": "Phishing",
+              "stage": "basic",
+              "question": "A message says your bank account will be blocked today and includes a link to update details. What is safest?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Click the link immediately"
+                },
+                {
+                  "id": "B",
+                  "text": "Reply with your details"
+                },
+                {
+                  "id": "C",
+                  "text": "Open the bank's official app/site separately"
+                },
+                {
+                  "id": "D",
+                  "text": "Forward it to a friend"
+                }
+              ],
+              "correctAnswer": "C",
+              "explanation": "Urgent messages with links can be phishing. Verify through an official channel you open yourself."
+            },
+            {
+              "id": "phishing_02",
+              "number": 2,
+              "category": "Phishing",
+              "stage": "basic",
+              "question": "Which is a common phishing warning sign?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Unexpected urgency"
+                },
+                {
+                  "id": "B",
+                  "text": "A transaction you made yourself"
+                },
+                {
+                  "id": "C",
+                  "text": "A saved offline note"
+                },
+                {
+                  "id": "D",
+                  "text": "A normal app notification"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Phishing commonly uses urgency, fear, or pressure to make people act without checking."
+            },
+            {
+              "id": "phishing_03",
+              "number": 3,
+              "category": "Phishing",
+              "stage": "basic",
+              "question": "You receive an unexpected email asking for your banking password. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Send the password"
+                },
+                {
+                  "id": "B",
+                  "text": "Do not share it and verify independently"
+                },
+                {
+                  "id": "C",
+                  "text": "Reply asking why"
+                },
+                {
+                  "id": "D",
+                  "text": "Save the password in the email"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Banking passwords should not be shared through unexpected messages. Verify the request through an official channel."
+            },
+            {
+              "id": "phishing_04",
+              "number": 4,
+              "category": "Phishing",
+              "stage": "basic",
+              "question": "A link in a suspicious SMS opens a page that looks like your bank. What should you rely on first?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The page's logo"
+                },
+                {
+                  "id": "B",
+                  "text": "The message's urgency"
+                },
+                {
+                  "id": "C",
+                  "text": "An independently opened official bank channel"
+                },
+                {
+                  "id": "D",
+                  "text": "The page's pop-up"
+                }
+              ],
+              "correctAnswer": "C",
+              "explanation": "A copied logo or design does not prove a page is genuine. Use an independently opened official channel."
+            },
+            {
+              "id": "phishing_05",
+              "number": 5,
+              "category": "Phishing",
+              "stage": "basic",
+              "question": "Which action best reduces phishing risk?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Using links from random messages"
+                },
+                {
+                  "id": "B",
+                  "text": "Checking the sender and verifying independently"
+                },
+                {
+                  "id": "C",
+                  "text": "Sharing OTPs when asked"
+                },
+                {
+                  "id": "D",
+                  "text": "Disabling all notifications"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Checking unexpected messages and verifying requests independently reduces the chance of following a fake request."
+            },
+            {
+              "id": "phishing_06",
+              "number": 6,
+              "category": "Phishing",
+              "stage": "basic",
+              "question": "A sender address is slightly different from a company's official address. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Assume it is genuine"
+                },
+                {
+                  "id": "B",
+                  "text": "Verify the address and request through an official source"
+                },
+                {
+                  "id": "C",
+                  "text": "Click every link"
+                },
+                {
+                  "id": "D",
+                  "text": "Reply with personal information"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Small differences in sender addresses can indicate impersonation. Verify through an official source."
+            },
+            {
+              "id": "phishing_07",
+              "number": 7,
+              "category": "Phishing",
+              "stage": "basic",
+              "question": "What is the main purpose of a phishing attack?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Improve internet speed"
+                },
+                {
+                  "id": "B",
+                  "text": "Trick people into revealing information or taking unsafe actions"
+                },
+                {
+                  "id": "C",
+                  "text": "Update antivirus software"
+                },
+                {
+                  "id": "D",
+                  "text": "Create a backup"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Phishing is social engineering designed to trick people into revealing information or performing unsafe actions."
+            }
+          ]
+        },
+        "moderate": {
+          "questionCount": 7,
+          "questions": [
+            {
+              "id": "phishing_08",
+              "number": 8,
+              "category": "Phishing",
+              "stage": "moderate",
+              "question": "You receive a QR code in an unexpected message claiming it will verify your bank account. What is safest?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Scan immediately"
+                },
+                {
+                  "id": "B",
+                  "text": "Verify through the bank's official app/site first"
+                },
+                {
+                  "id": "C",
+                  "text": "Send the QR to others"
+                },
+                {
+                  "id": "D",
+                  "text": "Save it for later"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Unexpected QR codes can lead to fraudulent pages or actions. Verify independently before using them."
+            },
+            {
+              "id": "phishing_09",
+              "number": 9,
+              "category": "Phishing",
+              "stage": "moderate",
+              "question": "Which message is most suspicious?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A normal delivery update you expected"
+                },
+                {
+                  "id": "B",
+                  "text": "An unexpected message demanding immediate payment through a link"
+                },
+                {
+                  "id": "C",
+                  "text": "A saved contact saying hello"
+                },
+                {
+                  "id": "D",
+                  "text": "A receipt for a purchase you made"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Unexpected payment demands combined with urgency and links are strong warning signs."
+            },
+            {
+              "id": "phishing_10",
+              "number": 10,
+              "category": "Phishing",
+              "stage": "moderate",
+              "question": "If a message creates fear and says you have only two minutes to act, what should you do first?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Act immediately"
+                },
+                {
+                  "id": "B",
+                  "text": "Pause and verify the claim independently"
+                },
+                {
+                  "id": "C",
+                  "text": "Share it publicly"
+                },
+                {
+                  "id": "D",
+                  "text": "Send your password"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Pressure is a common social-engineering technique. Pause and verify before acting."
+            },
+            {
+              "id": "phishing_11",
+              "number": 11,
+              "category": "Phishing",
+              "stage": "moderate",
+              "question": "A fake website may copy a legitimate bank's colors and logo. Does that prove it is genuine?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes"
+                },
+                {
+                  "id": "B",
+                  "text": "No"
+                },
+                {
+                  "id": "C",
+                  "text": "Only at night"
+                },
+                {
+                  "id": "D",
+                  "text": "Only if it has a login form"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Visual appearance alone cannot establish authenticity."
+            },
+            {
+              "id": "phishing_12",
+              "number": 12,
+              "category": "Phishing",
+              "stage": "moderate",
+              "question": "You clicked a suspicious link but did not enter information. What is a sensible next step?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Continue using the suspicious site"
+                },
+                {
+                  "id": "B",
+                  "text": "Close it and run appropriate security checks if needed"
+                },
+                {
+                  "id": "C",
+                  "text": "Share the link"
+                },
+                {
+                  "id": "D",
+                  "text": "Enter information to see what happens"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Closing the page and checking the device or browser is safer than continuing to interact with a suspicious site."
+            },
+            {
+              "id": "phishing_13",
+              "number": 13,
+              "category": "Phishing",
+              "stage": "moderate",
+              "question": "What should you do before trusting an unexpected request supposedly from your bank?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Use the contact details in the message"
+                },
+                {
+                  "id": "B",
+                  "text": "Verify using an official app, website, or known contact method"
+                },
+                {
+                  "id": "C",
+                  "text": "Send an OTP"
+                },
+                {
+                  "id": "D",
+                  "text": "Click its attachment"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Use a trusted channel rather than contact details supplied by a suspicious message."
+            },
+            {
+              "id": "phishing_14",
+              "number": 14,
+              "category": "Phishing",
+              "stage": "moderate",
+              "question": "Which combination is most characteristic of phishing?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Unexpected request + urgency + suspicious link"
+                },
+                {
+                  "id": "B",
+                  "text": "Normal receipt + known transaction"
+                },
+                {
+                  "id": "C",
+                  "text": "Offline document + saved password"
+                },
+                {
+                  "id": "D",
+                  "text": "Weather alert + no action requested"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Phishing frequently combines an unexpected request, urgency, and a link or other route to a fake destination."
+            }
+          ]
+        },
+        "advanced": {
+          "questionCount": 6,
+          "questions": [
+            {
+              "id": "phishing_15",
+              "number": 15,
+              "category": "Phishing",
+              "stage": "advanced",
+              "question": "An email asks you to confirm account information by replying with your password. What is safest?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Reply with the password"
+                },
+                {
+                  "id": "B",
+                  "text": "Do not send it and verify independently"
+                },
+                {
+                  "id": "C",
+                  "text": "Send only half"
+                },
+                {
+                  "id": "D",
+                  "text": "Post it in a group"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Passwords should not be disclosed through unsolicited email requests."
+            },
+            {
+              "id": "phishing_16",
+              "number": 16,
+              "category": "Phishing",
+              "stage": "advanced",
+              "question": "Why should you avoid using contact details supplied by a suspicious message?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "They may belong to the attacker"
+                },
+                {
+                  "id": "B",
+                  "text": "They are always too expensive"
+                },
+                {
+                  "id": "C",
+                  "text": "They cannot receive calls"
+                },
+                {
+                  "id": "D",
+                  "text": "They delete your account"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Attackers can provide fake phone numbers, email addresses, or links that keep you inside the scam."
+            },
+            {
+              "id": "phishing_17",
+              "number": 17,
+              "category": "Phishing",
+              "stage": "advanced",
+              "question": "A phishing page uses HTTPS. Does HTTPS alone prove the site is legitimate?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes"
+                },
+                {
+                  "id": "B",
+                  "text": "No"
+                },
+                {
+                  "id": "C",
+                  "text": "Only for banks"
+                },
+                {
+                  "id": "D",
+                  "text": "Only on mobile"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "HTTPS protects the connection to a site but does not by itself prove that the site owner is trustworthy."
+            },
+            {
+              "id": "phishing_18",
+              "number": 18,
+              "category": "Phishing",
+              "stage": "advanced",
+              "question": "You receive a message claiming to be from a government service and requesting urgent payment through a link. What is best?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Pay immediately"
+                },
+                {
+                  "id": "B",
+                  "text": "Verify the request through the official government website"
+                },
+                {
+                  "id": "C",
+                  "text": "Send an OTP"
+                },
+                {
+                  "id": "D",
+                  "text": "Reply with your PIN"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Government impersonation scams can use urgency and payment requests. Verify through an official website or known channel."
+            },
+            {
+              "id": "phishing_19",
+              "number": 19,
+              "category": "Phishing",
+              "stage": "advanced",
+              "question": "What is the safest habit when receiving an unexpected account-security message?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Click first and check later"
+                },
+                {
+                  "id": "B",
+                  "text": "Pause, verify independently, then act"
+                },
+                {
+                  "id": "C",
+                  "text": "Share credentials"
+                },
+                {
+                  "id": "D",
+                  "text": "Disable security controls"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "The safest pattern is pause, verify through a trusted channel, and only then act."
+            },
+            {
+              "id": "phishing_20",
+              "number": 20,
+              "category": "Phishing",
+              "stage": "advanced",
+              "question": "Which statement best describes phishing?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A backup method"
+                },
+                {
+                  "id": "B",
+                  "text": "A deceptive attempt to make someone reveal information or take an unsafe action"
+                },
+                {
+                  "id": "C",
+                  "text": "A type of printer"
+                },
+                {
+                  "id": "D",
+                  "text": "A network cable"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Phishing is a deceptive social-engineering technique used to obtain information or cause unsafe actions."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "upi",
+      "name": "UPI",
+      "totalQuestions": 20,
+      "stages": {
+        "basic": {
+          "questionCount": 7,
+          "questions": [
+            {
+              "id": "upi_01",
+              "number": 1,
+              "category": "UPI",
+              "stage": "basic",
+              "question": "When receiving money through UPI, do you normally need to enter your UPI PIN?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes, always"
+                },
+                {
+                  "id": "B",
+                  "text": "No, receiving money does not normally require entering the UPI PIN"
+                },
+                {
+                  "id": "C",
+                  "text": "Only if someone calls you"
+                },
+                {
+                  "id": "D",
+                  "text": "Only for small amounts"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "A UPI PIN is generally used to authorize payments, not simply to receive money."
+            },
+            {
+              "id": "upi_02",
+              "number": 2,
+              "category": "UPI",
+              "stage": "basic",
+              "question": "Someone sends a UPI collect request and tells you to approve it to receive money. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Approve immediately"
+                },
+                {
+                  "id": "B",
+                  "text": "Check the request carefully and decline it if it is not a payment you intend to make"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your PIN"
+                },
+                {
+                  "id": "D",
+                  "text": "Forward it"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Approving a collect request can authorize a payment. Approve only requests you intentionally initiated or recognize."
+            },
+            {
+              "id": "upi_03",
+              "number": 3,
+              "category": "UPI",
+              "stage": "basic",
+              "question": "What is the safest response to an unexpected UPI payment request?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Approve it quickly"
+                },
+                {
+                  "id": "B",
+                  "text": "Verify the person and purpose before approving"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your PIN"
+                },
+                {
+                  "id": "D",
+                  "text": "Install a remote-access app"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Unexpected payment requests should be verified before approval."
+            },
+            {
+              "id": "upi_04",
+              "number": 4,
+              "category": "UPI",
+              "stage": "basic",
+              "question": "A stranger says they accidentally sent you money and asks you to approve a collect request to return it. What is safest?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Approve without checking"
+                },
+                {
+                  "id": "B",
+                  "text": "Verify the transaction independently and use a safe official process"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your PIN"
+                },
+                {
+                  "id": "D",
+                  "text": "Give them your screen"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Do not authorize an unfamiliar request based only on a stranger's claim."
+            },
+            {
+              "id": "upi_05",
+              "number": 5,
+              "category": "UPI",
+              "stage": "basic",
+              "question": "What should you protect when using UPI?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "UPI PIN"
+                },
+                {
+                  "id": "B",
+                  "text": "Public weather forecast"
+                },
+                {
+                  "id": "C",
+                  "text": "App icon"
+                },
+                {
+                  "id": "D",
+                  "text": "Phone wallpaper"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Your UPI PIN is sensitive authentication information and should remain private."
+            },
+            {
+              "id": "upi_06",
+              "number": 6,
+              "category": "UPI",
+              "stage": "basic",
+              "question": "A QR code is shown to you with the instruction 'scan to receive money.' What should you remember?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Scanning always receives money"
+                },
+                {
+                  "id": "B",
+                  "text": "Scanning can initiate an action, so verify what the transaction screen says"
+                },
+                {
+                  "id": "C",
+                  "text": "A QR code is always safe"
+                },
+                {
+                  "id": "D",
+                  "text": "You should share your PIN"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "QR codes can initiate payment-related actions. Check the transaction details before authorizing anything."
+            },
+            {
+              "id": "upi_07",
+              "number": 7,
+              "category": "UPI",
+              "stage": "basic",
+              "question": "Before approving a UPI payment, what should you verify?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Recipient and amount"
+                },
+                {
+                  "id": "B",
+                  "text": "Phone wallpaper"
+                },
+                {
+                  "id": "C",
+                  "text": "Battery percentage only"
+                },
+                {
+                  "id": "D",
+                  "text": "Screen brightness"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Check who will receive the money and the amount before authorizing the transaction."
+            }
+          ]
+        },
+        "moderate": {
+          "questionCount": 7,
+          "questions": [
+            {
+              "id": "upi_08",
+              "number": 8,
+              "category": "UPI",
+              "stage": "moderate",
+              "question": "Someone asks for your UPI PIN to help complete a refund. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Share it"
+                },
+                {
+                  "id": "B",
+                  "text": "Do not share it"
+                },
+                {
+                  "id": "C",
+                  "text": "Send it by SMS"
+                },
+                {
+                  "id": "D",
+                  "text": "Write it on a public form"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "A UPI PIN is private and should never be disclosed to another person."
+            },
+            {
+              "id": "upi_09",
+              "number": 9,
+              "category": "UPI",
+              "stage": "moderate",
+              "question": "What is a safer way to contact your bank about a suspicious UPI transaction?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Number supplied by a suspicious caller"
+                },
+                {
+                  "id": "B",
+                  "text": "Official bank app, website, or known customer-care channel"
+                },
+                {
+                  "id": "C",
+                  "text": "Random search result without checking"
+                },
+                {
+                  "id": "D",
+                  "text": "Social-media comment"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Use a verified official channel rather than contact details provided by a suspicious person."
+            },
+            {
+              "id": "upi_10",
+              "number": 10,
+              "category": "UPI",
+              "stage": "moderate",
+              "question": "You notice a UPI payment you do not recognize. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Ignore it"
+                },
+                {
+                  "id": "B",
+                  "text": "Use your bank/UPI provider's official support and reporting process promptly"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your PIN"
+                },
+                {
+                  "id": "D",
+                  "text": "Delete the app"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "An unrecognized transaction should be reported through the official support or reporting process promptly."
+            },
+            {
+              "id": "upi_11",
+              "number": 11,
+              "category": "UPI",
+              "stage": "moderate",
+              "question": "Which statement is safest?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Anyone asking for a UPI PIN is trustworthy"
+                },
+                {
+                  "id": "B",
+                  "text": "A legitimate refund always requires your UPI PIN"
+                },
+                {
+                  "id": "C",
+                  "text": "Keep your UPI PIN private"
+                },
+                {
+                  "id": "D",
+                  "text": "UPI requests never need checking"
+                }
+              ],
+              "correctAnswer": "C",
+              "explanation": "Your UPI PIN is confidential and should not be disclosed to others."
+            },
+            {
+              "id": "upi_12",
+              "number": 12,
+              "category": "UPI",
+              "stage": "moderate",
+              "question": "A caller says your UPI will be blocked unless you approve a payment immediately. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Approve"
+                },
+                {
+                  "id": "B",
+                  "text": "Hang up and verify through the official app or bank"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your PIN"
+                },
+                {
+                  "id": "D",
+                  "text": "Give remote access"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Fear and urgency are common scam tactics. Verify independently."
+            },
+            {
+              "id": "upi_13",
+              "number": 13,
+              "category": "UPI",
+              "stage": "moderate",
+              "question": "Why should you inspect the payee name before approving a UPI payment?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "To confirm the intended recipient"
+                },
+                {
+                  "id": "B",
+                  "text": "To improve phone battery"
+                },
+                {
+                  "id": "C",
+                  "text": "To change your password"
+                },
+                {
+                  "id": "D",
+                  "text": "To activate Wi-Fi"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "The payee information helps you confirm where the money is going."
+            },
+            {
+              "id": "upi_14",
+              "number": 14,
+              "category": "UPI",
+              "stage": "moderate",
+              "question": "If a payment screen shows an unexpected recipient, what should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Proceed anyway"
+                },
+                {
+                  "id": "B",
+                  "text": "Cancel and verify the transaction"
+                },
+                {
+                  "id": "C",
+                  "text": "Enter your PIN faster"
+                },
+                {
+                  "id": "D",
+                  "text": "Share the screen with a stranger"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "An unexpected recipient is a reason to stop and verify rather than authorize the payment."
+            }
+          ]
+        },
+        "advanced": {
+          "questionCount": 6,
+          "questions": [
+            {
+              "id": "upi_15",
+              "number": 15,
+              "category": "UPI",
+              "stage": "advanced",
+              "question": "What should you do with a UPI PIN?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Keep it private"
+                },
+                {
+                  "id": "B",
+                  "text": "Tell close friends"
+                },
+                {
+                  "id": "C",
+                  "text": "Put it in a public note"
+                },
+                {
+                  "id": "D",
+                  "text": "Send it to support on request"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Authentication PINs should remain private."
+            },
+            {
+              "id": "upi_16",
+              "number": 16,
+              "category": "UPI",
+              "stage": "advanced",
+              "question": "A person claiming to be support asks you to install an app so they can 'fix' your UPI. What is safest?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Install it"
+                },
+                {
+                  "id": "B",
+                  "text": "Do not install it and contact official support yourself"
+                },
+                {
+                  "id": "C",
+                  "text": "Give them your PIN first"
+                },
+                {
+                  "id": "D",
+                  "text": "Share your screen"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Unsolicited remote-access requests can allow another person to control or observe your device."
+            },
+            {
+              "id": "upi_17",
+              "number": 17,
+              "category": "UPI",
+              "stage": "advanced",
+              "question": "Which behavior increases UPI fraud risk?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Checking recipient and amount"
+                },
+                {
+                  "id": "B",
+                  "text": "Sharing your PIN"
+                },
+                {
+                  "id": "C",
+                  "text": "Using official apps"
+                },
+                {
+                  "id": "D",
+                  "text": "Reviewing transaction history"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Sharing your UPI PIN can enable unauthorized payments."
+            },
+            {
+              "id": "upi_18",
+              "number": 18,
+              "category": "UPI",
+              "stage": "advanced",
+              "question": "What is a good habit after making a UPI payment?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Ignore transaction notifications"
+                },
+                {
+                  "id": "B",
+                  "text": "Check the transaction status and recipient"
+                },
+                {
+                  "id": "C",
+                  "text": "Delete all bank messages"
+                },
+                {
+                  "id": "D",
+                  "text": "Share the receipt publicly"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Reviewing transaction status and recipient details helps detect mistakes or suspicious activity."
+            },
+            {
+              "id": "upi_19",
+              "number": 19,
+              "category": "UPI",
+              "stage": "advanced",
+              "question": "If you are unsure whether a UPI request is legitimate, what should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Approve it to test it"
+                },
+                {
+                  "id": "B",
+                  "text": "Do not approve until independently verified"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your PIN"
+                },
+                {
+                  "id": "D",
+                  "text": "Ask the requester for your PIN"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "When uncertain, pause and verify before authorizing a financial transaction."
+            },
+            {
+              "id": "upi_20",
+              "number": 20,
+              "category": "UPI",
+              "stage": "advanced",
+              "question": "Which information should never be given to an unknown person claiming to help with UPI?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "UPI PIN"
+                },
+                {
+                  "id": "B",
+                  "text": "Public UPI ID"
+                },
+                {
+                  "id": "C",
+                  "text": "General app name"
+                },
+                {
+                  "id": "D",
+                  "text": "Transaction date"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Your UPI PIN is sensitive authentication information and should remain private."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "otp",
+      "name": "OTP",
+      "totalQuestions": 20,
+      "stages": {
+        "basic": {
+          "questionCount": 7,
+          "questions": [
+            {
+              "id": "otp_01",
+              "number": 1,
+              "category": "OTP",
+              "stage": "basic",
+              "question": "What does OTP commonly mean in digital banking?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "One-Time Password"
+                },
+                {
+                  "id": "B",
+                  "text": "Online Transfer Protocol"
+                },
+                {
+                  "id": "C",
+                  "text": "Official Transaction Page"
+                },
+                {
+                  "id": "D",
+                  "text": "Open Token Permission"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "OTP commonly means One-Time Password, a temporary authentication code."
+            },
+            {
+              "id": "otp_02",
+              "number": 2,
+              "category": "OTP",
+              "stage": "basic",
+              "question": "Someone calls asking for the OTP you just received. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Share it"
+                },
+                {
+                  "id": "B",
+                  "text": "Do not share it"
+                },
+                {
+                  "id": "C",
+                  "text": "Post it online"
+                },
+                {
+                  "id": "D",
+                  "text": "Read it slowly"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "An OTP is sensitive authentication information. Do not disclose it to callers or strangers."
+            },
+            {
+              "id": "otp_03",
+              "number": 3,
+              "category": "OTP",
+              "stage": "basic",
+              "question": "Why should an OTP be kept private?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It may authorize or verify an action"
+                },
+                {
+                  "id": "B",
+                  "text": "It improves Wi-Fi speed"
+                },
+                {
+                  "id": "C",
+                  "text": "It changes your phone number"
+                },
+                {
+                  "id": "D",
+                  "text": "It creates a QR code"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Depending on the service, an OTP can verify a login, transaction, or other sensitive action."
+            },
+            {
+              "id": "otp_04",
+              "number": 4,
+              "category": "OTP",
+              "stage": "basic",
+              "question": "You receive an OTP when you did not attempt a login or transaction. What is safest?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Share it with someone who calls"
+                },
+                {
+                  "id": "B",
+                  "text": "Do not share it and check your account through an official channel"
+                },
+                {
+                  "id": "C",
+                  "text": "Reply with the OTP"
+                },
+                {
+                  "id": "D",
+                  "text": "Forward it"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "An unexpected OTP can indicate an attempted action. Do not share it and verify your account independently."
+            },
+            {
+              "id": "otp_05",
+              "number": 5,
+              "category": "OTP",
+              "stage": "basic",
+              "question": "A caller says they are bank staff and need your OTP to cancel a transaction. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Provide it"
+                },
+                {
+                  "id": "B",
+                  "text": "Do not provide it; contact the bank through an official channel"
+                },
+                {
+                  "id": "C",
+                  "text": "Give only the first digits"
+                },
+                {
+                  "id": "D",
+                  "text": "Send a screenshot"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "A caller's identity cannot be trusted solely because they claim to be bank staff. Use an official contact method."
+            },
+            {
+              "id": "otp_06",
+              "number": 6,
+              "category": "OTP",
+              "stage": "basic",
+              "question": "Which is the safest rule for OTPs?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Treat them as confidential"
+                },
+                {
+                  "id": "B",
+                  "text": "Share them with customer support callers"
+                },
+                {
+                  "id": "C",
+                  "text": "Store them publicly"
+                },
+                {
+                  "id": "D",
+                  "text": "Send them in group chats"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Treat OTPs as confidential authentication information."
+            },
+            {
+              "id": "otp_07",
+              "number": 7,
+              "category": "OTP",
+              "stage": "basic",
+              "question": "A person asks for an OTP and says there is no risk because it expires quickly. Is that safe?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes"
+                },
+                {
+                  "id": "B",
+                  "text": "No"
+                },
+                {
+                  "id": "C",
+                  "text": "Only on weekends"
+                },
+                {
+                  "id": "D",
+                  "text": "Only for small payments"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "An OTP can still be used during its validity period, so it should remain private."
+            }
+          ]
+        },
+        "moderate": {
+          "questionCount": 7,
+          "questions": [
+            {
+              "id": "otp_08",
+              "number": 8,
+              "category": "OTP",
+              "stage": "moderate",
+              "question": "You accidentally reveal an OTP to a suspicious caller. What should you do next?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Ignore it"
+                },
+                {
+                  "id": "B",
+                  "text": "Contact the relevant service through an official channel and secure the account if needed"
+                },
+                {
+                  "id": "C",
+                  "text": "Give another OTP"
+                },
+                {
+                  "id": "D",
+                  "text": "Delete the phone"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Promptly contact the service through an official channel and follow its account-security guidance."
+            },
+            {
+              "id": "otp_09",
+              "number": 9,
+              "category": "OTP",
+              "stage": "moderate",
+              "question": "Which request should make you suspicious?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A service displays an OTP during your own login"
+                },
+                {
+                  "id": "B",
+                  "text": "An unknown person asks you to read out an OTP"
+                },
+                {
+                  "id": "C",
+                  "text": "You receive a code after an action you initiated"
+                },
+                {
+                  "id": "D",
+                  "text": "A login screen asks for the code shown on your phone"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "An unknown person requesting your OTP is a strong warning sign."
+            },
+            {
+              "id": "otp_10",
+              "number": 10,
+              "category": "OTP",
+              "stage": "moderate",
+              "question": "Should you share an OTP with someone who says they are helping you complete a refund?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes"
+                },
+                {
+                  "id": "B",
+                  "text": "No"
+                },
+                {
+                  "id": "C",
+                  "text": "Only if they know your name"
+                },
+                {
+                  "id": "D",
+                  "text": "Only if they know your bank"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Refund assistance should not require you to disclose a private authentication code to an unknown person."
+            },
+            {
+              "id": "otp_11",
+              "number": 11,
+              "category": "OTP",
+              "stage": "moderate",
+              "question": "An OTP arrives after you clicked a suspicious link. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Share it with the sender"
+                },
+                {
+                  "id": "B",
+                  "text": "Do not share it and stop interacting with the suspicious request"
+                },
+                {
+                  "id": "C",
+                  "text": "Enter it on the suspicious page"
+                },
+                {
+                  "id": "D",
+                  "text": "Post it for advice"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Do not provide authentication codes to a suspicious site or person."
+            },
+            {
+              "id": "otp_12",
+              "number": 12,
+              "category": "OTP",
+              "stage": "moderate",
+              "question": "What is a safer way to handle an unexpected OTP?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Ignore the request and independently check your account"
+                },
+                {
+                  "id": "B",
+                  "text": "Read it to a caller"
+                },
+                {
+                  "id": "C",
+                  "text": "Send it by email"
+                },
+                {
+                  "id": "D",
+                  "text": "Save it in a public note"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "An unexpected OTP should not be disclosed. Check your account through an official channel if needed."
+            },
+            {
+              "id": "otp_13",
+              "number": 13,
+              "category": "OTP",
+              "stage": "moderate",
+              "question": "Why might a scammer ask for an OTP?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "To complete or verify an action using the code"
+                },
+                {
+                  "id": "B",
+                  "text": "To improve network coverage"
+                },
+                {
+                  "id": "C",
+                  "text": "To update your phone wallpaper"
+                },
+                {
+                  "id": "D",
+                  "text": "To make the battery last longer"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "A scammer may try to obtain an OTP to complete or verify a sensitive action."
+            },
+            {
+              "id": "otp_14",
+              "number": 14,
+              "category": "OTP",
+              "stage": "moderate",
+              "question": "A genuine service asks you to enter an OTP into its official login screen after you initiated the login. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Enter it only on the verified service you intentionally opened"
+                },
+                {
+                  "id": "B",
+                  "text": "Tell a caller the OTP"
+                },
+                {
+                  "id": "C",
+                  "text": "Post it online"
+                },
+                {
+                  "id": "D",
+                  "text": "Send it to a stranger"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Entering an OTP into the legitimate service you intentionally opened is different from disclosing it to another person."
+            }
+          ]
+        },
+        "advanced": {
+          "questionCount": 6,
+          "questions": [
+            {
+              "id": "otp_15",
+              "number": 15,
+              "category": "OTP",
+              "stage": "advanced",
+              "question": "Which is safer when someone claims to be support?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "End the call and contact official support yourself"
+                },
+                {
+                  "id": "B",
+                  "text": "Give them the OTP"
+                },
+                {
+                  "id": "C",
+                  "text": "Give them your PIN too"
+                },
+                {
+                  "id": "D",
+                  "text": "Install unknown software"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Independently contacting official support avoids relying on an unverified caller."
+            },
+            {
+              "id": "otp_16",
+              "number": 16,
+              "category": "OTP",
+              "stage": "advanced",
+              "question": "If a message says 'Never share this OTP' but a caller asks for it anyway, what should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Follow the caller"
+                },
+                {
+                  "id": "B",
+                  "text": "Keep the OTP private"
+                },
+                {
+                  "id": "C",
+                  "text": "Share it only once"
+                },
+                {
+                  "id": "D",
+                  "text": "Send a screenshot"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "The warning not to share the code is consistent with safe OTP handling."
+            },
+            {
+              "id": "otp_17",
+              "number": 17,
+              "category": "OTP",
+              "stage": "advanced",
+              "question": "What should you do if repeated unexpected OTPs arrive?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Investigate through official account-security channels"
+                },
+                {
+                  "id": "B",
+                  "text": "Share each OTP"
+                },
+                {
+                  "id": "C",
+                  "text": "Ignore all security notifications forever"
+                },
+                {
+                  "id": "D",
+                  "text": "Post the codes publicly"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Repeated unexpected codes can indicate attempted access and should be checked through official channels."
+            },
+            {
+              "id": "otp_18",
+              "number": 18,
+              "category": "OTP",
+              "stage": "advanced",
+              "question": "Which action is unsafe?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Keeping OTPs private"
+                },
+                {
+                  "id": "B",
+                  "text": "Verifying unexpected activity"
+                },
+                {
+                  "id": "C",
+                  "text": "Giving an OTP to an unknown caller"
+                },
+                {
+                  "id": "D",
+                  "text": "Using official support"
+                }
+              ],
+              "correctAnswer": "C",
+              "explanation": "Disclosing an OTP to an unknown caller can enable unauthorized actions."
+            },
+            {
+              "id": "otp_19",
+              "number": 19,
+              "category": "OTP",
+              "stage": "advanced",
+              "question": "An OTP is generally designed to be:",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A temporary authentication code"
+                },
+                {
+                  "id": "B",
+                  "text": "A permanent bank password"
+                },
+                {
+                  "id": "C",
+                  "text": "A public identifier"
+                },
+                {
+                  "id": "D",
+                  "text": "A payment receipt"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "An OTP is a temporary code used for authentication or verification."
+            },
+            {
+              "id": "otp_20",
+              "number": 20,
+              "category": "OTP",
+              "stage": "advanced",
+              "question": "What is the best general rule about OTPs?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Never disclose them to another person"
+                },
+                {
+                  "id": "B",
+                  "text": "Share them with trusted strangers"
+                },
+                {
+                  "id": "C",
+                  "text": "Send them when a caller sounds professional"
+                },
+                {
+                  "id": "D",
+                  "text": "Use the same OTP repeatedly"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Keep OTPs private and enter them only where appropriate on the legitimate service you intended to use."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "qr_code",
+      "name": "QR Code",
+      "totalQuestions": 20,
+      "stages": {
+        "basic": {
+          "questionCount": 7,
+          "questions": [
+            {
+              "id": "qr_code_01",
+              "number": 1,
+              "category": "QR Code",
+              "stage": "basic",
+              "question": "A stranger sends you a QR code and says scanning it will make money appear in your account. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Scan immediately"
+                },
+                {
+                  "id": "B",
+                  "text": "Verify the transaction purpose before scanning"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your PIN"
+                },
+                {
+                  "id": "D",
+                  "text": "Forward it"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "A QR code can initiate an action rather than simply receive money. Verify what it will do before using it."
+            },
+            {
+              "id": "qr_code_02",
+              "number": 2,
+              "category": "QR Code",
+              "stage": "basic",
+              "question": "Before approving a QR-based payment, what should you check?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Recipient and amount"
+                },
+                {
+                  "id": "B",
+                  "text": "Phone wallpaper"
+                },
+                {
+                  "id": "C",
+                  "text": "Battery level only"
+                },
+                {
+                  "id": "D",
+                  "text": "Camera quality"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Check the recipient and amount before authorizing a payment."
+            },
+            {
+              "id": "qr_code_03",
+              "number": 3,
+              "category": "QR Code",
+              "stage": "basic",
+              "question": "Is every QR code safe just because it is a QR code?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes"
+                },
+                {
+                  "id": "B",
+                  "text": "No"
+                },
+                {
+                  "id": "C",
+                  "text": "Only printed ones"
+                },
+                {
+                  "id": "D",
+                  "text": "Only colorful ones"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "QR codes can point to unsafe websites or initiate unexpected actions."
+            },
+            {
+              "id": "qr_code_04",
+              "number": 4,
+              "category": "QR Code",
+              "stage": "basic",
+              "question": "A QR code opens a website asking for banking credentials. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Enter them"
+                },
+                {
+                  "id": "B",
+                  "text": "Close it and use the official website/app instead"
+                },
+                {
+                  "id": "C",
+                  "text": "Send the page to friends"
+                },
+                {
+                  "id": "D",
+                  "text": "Enter only your password"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Do not enter sensitive information into an unverified page reached through an unexpected QR code."
+            },
+            {
+              "id": "qr_code_05",
+              "number": 5,
+              "category": "QR Code",
+              "stage": "basic",
+              "question": "Someone says you must scan a QR code to receive a refund. What should you do first?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Scan it immediately"
+                },
+                {
+                  "id": "B",
+                  "text": "Verify the refund through the official merchant/service"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your OTP"
+                },
+                {
+                  "id": "D",
+                  "text": "Give remote access"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Verify the refund independently before using a QR code or authorizing any transaction."
+            },
+            {
+              "id": "qr_code_06",
+              "number": 6,
+              "category": "QR Code",
+              "stage": "basic",
+              "question": "What does a QR code do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It stores encoded information that can be read by a scanner"
+                },
+                {
+                  "id": "B",
+                  "text": "It guarantees a payment is safe"
+                },
+                {
+                  "id": "C",
+                  "text": "It automatically protects your bank account"
+                },
+                {
+                  "id": "D",
+                  "text": "It verifies every sender"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "A QR code is a way of encoding information; it does not guarantee that the destination or action is trustworthy."
+            },
+            {
+              "id": "qr_code_07",
+              "number": 7,
+              "category": "QR Code",
+              "stage": "basic",
+              "question": "A QR payment screen shows an unexpected recipient. What is safest?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Cancel and verify"
+                },
+                {
+                  "id": "B",
+                  "text": "Pay anyway"
+                },
+                {
+                  "id": "C",
+                  "text": "Enter your PIN faster"
+                },
+                {
+                  "id": "D",
+                  "text": "Share the screen"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "An unexpected recipient is a reason to stop and verify the transaction."
+            }
+          ]
+        },
+        "moderate": {
+          "questionCount": 7,
+          "questions": [
+            {
+              "id": "qr_code_08",
+              "number": 8,
+              "category": "QR Code",
+              "stage": "moderate",
+              "question": "Which QR-code behavior is safest?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Scan unknown codes without checking"
+                },
+                {
+                  "id": "B",
+                  "text": "Verify the source and inspect the resulting transaction or website"
+                },
+                {
+                  "id": "C",
+                  "text": "Share every code"
+                },
+                {
+                  "id": "D",
+                  "text": "Disable phone security"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Verify the source and inspect what the QR code leads to before taking action."
+            },
+            {
+              "id": "qr_code_09",
+              "number": 9,
+              "category": "QR Code",
+              "stage": "moderate",
+              "question": "A poster in a public place has a QR code for a payment. What should you do before paying?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Check the displayed payee and amount"
+                },
+                {
+                  "id": "B",
+                  "text": "Assume it is genuine"
+                },
+                {
+                  "id": "C",
+                  "text": "Send your OTP to the poster owner"
+                },
+                {
+                  "id": "D",
+                  "text": "Give your PIN"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Check the payment details before authorizing any transaction."
+            },
+            {
+              "id": "qr_code_10",
+              "number": 10,
+              "category": "QR Code",
+              "stage": "moderate",
+              "question": "A QR code redirects to a shortened or unfamiliar web address. What is safest?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Continue automatically"
+                },
+                {
+                  "id": "B",
+                  "text": "Avoid it unless the destination is independently verified"
+                },
+                {
+                  "id": "C",
+                  "text": "Enter your password"
+                },
+                {
+                  "id": "D",
+                  "text": "Download anything it requests"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "An unfamiliar destination should be treated cautiously and independently verified."
+            },
+            {
+              "id": "qr_code_11",
+              "number": 11,
+              "category": "QR Code",
+              "stage": "moderate",
+              "question": "Why can QR-code scams be effective?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "People may scan without checking the destination or transaction"
+                },
+                {
+                  "id": "B",
+                  "text": "QR codes are always encrypted against scams"
+                },
+                {
+                  "id": "C",
+                  "text": "They cannot open websites"
+                },
+                {
+                  "id": "D",
+                  "text": "They automatically identify criminals"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "The risk often comes from trusting a code without checking where it leads or what action it initiates."
+            },
+            {
+              "id": "qr_code_12",
+              "number": 12,
+              "category": "QR Code",
+              "stage": "moderate",
+              "question": "If a QR code is provided by an unknown person for a financial transaction, what should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Verify the person and transaction first"
+                },
+                {
+                  "id": "B",
+                  "text": "Scan immediately"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your PIN"
+                },
+                {
+                  "id": "D",
+                  "text": "Give device access"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Verify the source and intended transaction before scanning."
+            },
+            {
+              "id": "qr_code_13",
+              "number": 13,
+              "category": "QR Code",
+              "stage": "moderate",
+              "question": "What should you never enter into an unknown QR-linked page?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Sensitive banking credentials"
+                },
+                {
+                  "id": "B",
+                  "text": "A public website name"
+                },
+                {
+                  "id": "C",
+                  "text": "A general question"
+                },
+                {
+                  "id": "D",
+                  "text": "A non-sensitive article title"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Unknown pages should not be trusted with sensitive banking credentials."
+            },
+            {
+              "id": "qr_code_14",
+              "number": 14,
+              "category": "QR Code",
+              "stage": "moderate",
+              "question": "A QR code is printed over the original code on a payment poster. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Pay without checking"
+                },
+                {
+                  "id": "B",
+                  "text": "Use a verified official payment method instead"
+                },
+                {
+                  "id": "C",
+                  "text": "Ask a stranger for your PIN"
+                },
+                {
+                  "id": "D",
+                  "text": "Scan several times"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "A replaced or tampered QR code can redirect payments. Use a verified official payment method."
+            }
+          ]
+        },
+        "advanced": {
+          "questionCount": 6,
+          "questions": [
+            {
+              "id": "qr_code_15",
+              "number": 15,
+              "category": "QR Code",
+              "stage": "advanced",
+              "question": "Which detail is most important on a payment confirmation screen?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Recipient and amount"
+                },
+                {
+                  "id": "B",
+                  "text": "Phone wallpaper"
+                },
+                {
+                  "id": "C",
+                  "text": "Font size"
+                },
+                {
+                  "id": "D",
+                  "text": "Screen brightness"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Recipient and amount determine where the payment is going and how much is being authorized."
+            },
+            {
+              "id": "qr_code_16",
+              "number": 16,
+              "category": "QR Code",
+              "stage": "advanced",
+              "question": "If scanning a QR code unexpectedly opens a login page, what is safest?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Close it and open the service through its official app/site"
+                },
+                {
+                  "id": "B",
+                  "text": "Enter your password"
+                },
+                {
+                  "id": "C",
+                  "text": "Share the link"
+                },
+                {
+                  "id": "D",
+                  "text": "Disable security warnings"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Opening the service independently avoids relying on an unverified QR destination."
+            },
+            {
+              "id": "qr_code_17",
+              "number": 17,
+              "category": "QR Code",
+              "stage": "advanced",
+              "question": "A QR code cannot by itself prove that its creator is trustworthy. Is this true?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes"
+                },
+                {
+                  "id": "B",
+                  "text": "No"
+                },
+                {
+                  "id": "C",
+                  "text": "Only for banks"
+                },
+                {
+                  "id": "D",
+                  "text": "Only for shops"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "A QR code is only encoded information; trust depends on its source and destination."
+            },
+            {
+              "id": "qr_code_18",
+              "number": 18,
+              "category": "QR Code",
+              "stage": "advanced",
+              "question": "What is a good habit when using QR payments?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Pause and review transaction details"
+                },
+                {
+                  "id": "B",
+                  "text": "Approve every request"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your PIN"
+                },
+                {
+                  "id": "D",
+                  "text": "Ignore the recipient"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Review the transaction details before authorizing payment."
+            },
+            {
+              "id": "qr_code_19",
+              "number": 19,
+              "category": "QR Code",
+              "stage": "advanced",
+              "question": "A QR code claims to provide a prize but asks for a banking password. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Enter the password"
+                },
+                {
+                  "id": "B",
+                  "text": "Do not enter it and verify the offer independently"
+                },
+                {
+                  "id": "C",
+                  "text": "Send an OTP"
+                },
+                {
+                  "id": "D",
+                  "text": "Install an unknown app"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Unexpected prize claims combined with requests for sensitive information are strong warning signs."
+            },
+            {
+              "id": "qr_code_20",
+              "number": 20,
+              "category": "QR Code",
+              "stage": "advanced",
+              "question": "Which statement is safest?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A QR code is a tool, not proof of trustworthiness"
+                },
+                {
+                  "id": "B",
+                  "text": "Every QR code is safe"
+                },
+                {
+                  "id": "C",
+                  "text": "QR codes cannot lead to websites"
+                },
+                {
+                  "id": "D",
+                  "text": "Scanning never creates a transaction"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "QR codes can encode different destinations or actions, so the source and resulting action must be checked."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "remote_access",
+      "name": "Remote Access",
+      "totalQuestions": 20,
+      "stages": {
+        "basic": {
+          "questionCount": 7,
+          "questions": [
+            {
+              "id": "remote_access_01",
+              "number": 1,
+              "category": "Remote Access",
+              "stage": "basic",
+              "question": "Someone claiming to be bank support asks you to install a remote-access app. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Install it"
+                },
+                {
+                  "id": "B",
+                  "text": "Refuse and contact the bank through an official channel"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your PIN first"
+                },
+                {
+                  "id": "D",
+                  "text": "Give them your OTP"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Unsolicited remote access can let another person control or observe your device. Use official support instead."
+            },
+            {
+              "id": "remote_access_02",
+              "number": 2,
+              "category": "Remote Access",
+              "stage": "basic",
+              "question": "Why can remote-access apps be risky when installed at a stranger's request?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "They may allow another person to view or control the device"
+                },
+                {
+                  "id": "B",
+                  "text": "They improve battery life"
+                },
+                {
+                  "id": "C",
+                  "text": "They guarantee refunds"
+                },
+                {
+                  "id": "D",
+                  "text": "They remove all scams"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Remote-access software can provide another person with significant access to a device."
+            },
+            {
+              "id": "remote_access_03",
+              "number": 3,
+              "category": "Remote Access",
+              "stage": "basic",
+              "question": "A caller says remote access is needed to process a refund. What is safest?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Install the requested app"
+                },
+                {
+                  "id": "B",
+                  "text": "End the call and verify the refund independently"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your screen"
+                },
+                {
+                  "id": "D",
+                  "text": "Give your PIN"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Refund claims should be verified through the merchant or bank's official channels."
+            },
+            {
+              "id": "remote_access_04",
+              "number": 4,
+              "category": "Remote Access",
+              "stage": "basic",
+              "question": "What should you do if an unknown person asks to control your screen?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Allow it"
+                },
+                {
+                  "id": "B",
+                  "text": "Decline and use official support"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your OTP"
+                },
+                {
+                  "id": "D",
+                  "text": "Disable your lock screen"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Do not give unknown people remote control of your device."
+            },
+            {
+              "id": "remote_access_05",
+              "number": 5,
+              "category": "Remote Access",
+              "stage": "basic",
+              "question": "Which is a warning sign of a remote-access scam?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Unsolicited request to install software"
+                },
+                {
+                  "id": "B",
+                  "text": "Routine app update from your official app store"
+                },
+                {
+                  "id": "C",
+                  "text": "A normal phone call from a known friend"
+                },
+                {
+                  "id": "D",
+                  "text": "Reading an offline document"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Unsolicited software installation requests from supposed support staff are a common warning sign."
+            },
+            {
+              "id": "remote_access_06",
+              "number": 6,
+              "category": "Remote Access",
+              "stage": "basic",
+              "question": "A person asks you to download an app from a link they send rather than the official app store. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Download it"
+                },
+                {
+                  "id": "B",
+                  "text": "Do not install it and verify the request independently"
+                },
+                {
+                  "id": "C",
+                  "text": "Give them your password"
+                },
+                {
+                  "id": "D",
+                  "text": "Forward the link"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Unknown download links can lead to malicious or unwanted software."
+            },
+            {
+              "id": "remote_access_07",
+              "number": 7,
+              "category": "Remote Access",
+              "stage": "basic",
+              "question": "What is safest if someone claiming to be support asks for your screen-sharing code?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Provide it"
+                },
+                {
+                  "id": "B",
+                  "text": "Do not provide it; contact official support yourself"
+                },
+                {
+                  "id": "C",
+                  "text": "Post it online"
+                },
+                {
+                  "id": "D",
+                  "text": "Send it to a friend"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Screen-sharing or remote-access codes can enable another person to access your device."
+            }
+          ]
+        },
+        "moderate": {
+          "questionCount": 7,
+          "questions": [
+            {
+              "id": "remote_access_08",
+              "number": 8,
+              "category": "Remote Access",
+              "stage": "moderate",
+              "question": "If you already granted remote access to a suspicious person, what is an appropriate response?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Keep the session open"
+                },
+                {
+                  "id": "B",
+                  "text": "End access, uninstall unauthorized software if appropriate, and contact official support"
+                },
+                {
+                  "id": "C",
+                  "text": "Give them more codes"
+                },
+                {
+                  "id": "D",
+                  "text": "Ignore it"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "End unauthorized access promptly and seek official assistance with securing the device and accounts."
+            },
+            {
+              "id": "remote_access_09",
+              "number": 9,
+              "category": "Remote Access",
+              "stage": "moderate",
+              "question": "Which permission should make you especially cautious in an unknown app?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Remote control or accessibility-related access"
+                },
+                {
+                  "id": "B",
+                  "text": "Language selection"
+                },
+                {
+                  "id": "C",
+                  "text": "Wallpaper choice"
+                },
+                {
+                  "id": "D",
+                  "text": "Notification sound"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Powerful accessibility or remote-control permissions can give an app extensive device access."
+            },
+            {
+              "id": "remote_access_10",
+              "number": 10,
+              "category": "Remote Access",
+              "stage": "moderate",
+              "question": "A caller says your computer has a virus and demands remote access immediately. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Allow access"
+                },
+                {
+                  "id": "B",
+                  "text": "End the call and seek help from a trusted official source"
+                },
+                {
+                  "id": "C",
+                  "text": "Give your password"
+                },
+                {
+                  "id": "D",
+                  "text": "Install any app they name"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Unexpected technical-support calls using fear and urgency are common scam patterns."
+            },
+            {
+              "id": "remote_access_11",
+              "number": 11,
+              "category": "Remote Access",
+              "stage": "moderate",
+              "question": "Why should you avoid unknown remote-control software?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "It can expose data or allow unauthorized control"
+                },
+                {
+                  "id": "B",
+                  "text": "It makes every website faster"
+                },
+                {
+                  "id": "C",
+                  "text": "It guarantees account recovery"
+                },
+                {
+                  "id": "D",
+                  "text": "It blocks all phishing"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Remote-control software can expose data and allow unauthorized actions if misused."
+            },
+            {
+              "id": "remote_access_12",
+              "number": 12,
+              "category": "Remote Access",
+              "stage": "moderate",
+              "question": "A bank representative should normally be trusted solely because they know your name. Is this safe?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes"
+                },
+                {
+                  "id": "B",
+                  "text": "No"
+                },
+                {
+                  "id": "C",
+                  "text": "Only for refunds"
+                },
+                {
+                  "id": "D",
+                  "text": "Only for small amounts"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Knowing basic personal information does not prove a caller's identity."
+            },
+            {
+              "id": "remote_access_13",
+              "number": 13,
+              "category": "Remote Access",
+              "stage": "moderate",
+              "question": "Which action is safest when receiving unexpected technical support calls?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Verify through an official support number or app"
+                },
+                {
+                  "id": "B",
+                  "text": "Install the caller's software"
+                },
+                {
+                  "id": "C",
+                  "text": "Give your OTP"
+                },
+                {
+                  "id": "D",
+                  "text": "Share your screen"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Independently contacting official support avoids relying on an unverified caller."
+            },
+            {
+              "id": "remote_access_14",
+              "number": 14,
+              "category": "Remote Access",
+              "stage": "moderate",
+              "question": "An unknown app requests extensive device permissions for a simple task. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Approve everything"
+                },
+                {
+                  "id": "B",
+                  "text": "Review the permissions and avoid the app if they are unnecessary or suspicious"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your password"
+                },
+                {
+                  "id": "D",
+                  "text": "Disable all security"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Permissions should be appropriate for the app's purpose; excessive or unexplained access is a warning sign."
+            }
+          ]
+        },
+        "advanced": {
+          "questionCount": 6,
+          "questions": [
+            {
+              "id": "remote_access_15",
+              "number": 15,
+              "category": "Remote Access",
+              "stage": "advanced",
+              "question": "What should you do before installing software requested during an unsolicited call?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Verify the request independently"
+                },
+                {
+                  "id": "B",
+                  "text": "Install immediately"
+                },
+                {
+                  "id": "C",
+                  "text": "Give the caller remote access"
+                },
+                {
+                  "id": "D",
+                  "text": "Share your OTP"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Independent verification helps distinguish genuine support from impersonation."
+            },
+            {
+              "id": "remote_access_16",
+              "number": 16,
+              "category": "Remote Access",
+              "stage": "advanced",
+              "question": "A scammer asks you to keep the remote-access session open while they 'fix' your bank account. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Keep it open"
+                },
+                {
+                  "id": "B",
+                  "text": "End the session and contact the bank yourself"
+                },
+                {
+                  "id": "C",
+                  "text": "Give another code"
+                },
+                {
+                  "id": "D",
+                  "text": "Disable antivirus"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Do not allow an unverified person continued access to your device."
+            },
+            {
+              "id": "remote_access_17",
+              "number": 17,
+              "category": "Remote Access",
+              "stage": "advanced",
+              "question": "Which combination is most suspicious?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Unexpected support call + urgency + remote-access request"
+                },
+                {
+                  "id": "B",
+                  "text": "Scheduled support appointment + official contact"
+                },
+                {
+                  "id": "C",
+                  "text": "Normal software update from a trusted source"
+                },
+                {
+                  "id": "D",
+                  "text": "Known contact helping with a non-sensitive task"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "The combination of an unexpected call, urgency, and remote-access request is a strong scam warning sign."
+            },
+            {
+              "id": "remote_access_18",
+              "number": 18,
+              "category": "Remote Access",
+              "stage": "advanced",
+              "question": "Why is independent verification important in remote-access situations?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "A scammer can impersonate legitimate support"
+                },
+                {
+                  "id": "B",
+                  "text": "Remote access always fails otherwise"
+                },
+                {
+                  "id": "C",
+                  "text": "It makes Wi-Fi faster"
+                },
+                {
+                  "id": "D",
+                  "text": "It changes the device brand"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Independent verification helps confirm that the person and request are genuine."
+            },
+            {
+              "id": "remote_access_19",
+              "number": 19,
+              "category": "Remote Access",
+              "stage": "advanced",
+              "question": "What should you never give an unknown remote-support caller?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Remote control, passwords, PINs, or OTPs"
+                },
+                {
+                  "id": "B",
+                  "text": "The public name of your operating system"
+                },
+                {
+                  "id": "C",
+                  "text": "A non-sensitive app name"
+                },
+                {
+                  "id": "D",
+                  "text": "A general technical question"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Sensitive credentials and device control should never be handed to an unverified caller."
+            },
+            {
+              "id": "remote_access_20",
+              "number": 20,
+              "category": "Remote Access",
+              "stage": "advanced",
+              "question": "What is the safest general rule about remote-access requests?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Do not grant access unless you initiated and verified the support interaction"
+                },
+                {
+                  "id": "B",
+                  "text": "Always grant access to callers"
+                },
+                {
+                  "id": "C",
+                  "text": "Give access if they sound professional"
+                },
+                {
+                  "id": "D",
+                  "text": "Give access when they create urgency"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Remote access should be granted only in a trusted, verified support context that you initiated or independently confirmed."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "investment_scam",
+      "name": "Investment Scam",
+      "totalQuestions": 20,
+      "stages": {
+        "basic": {
+          "questionCount": 7,
+          "questions": [
+            {
+              "id": "investment_scam_01",
+              "number": 1,
+              "category": "Investment Scam",
+              "stage": "basic",
+              "question": "An online investment group promises guaranteed high returns with no risk. What is the safest response?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Invest immediately"
+                },
+                {
+                  "id": "B",
+                  "text": "Treat the guarantee as a warning sign and verify independently"
+                },
+                {
+                  "id": "C",
+                  "text": "Send money to reserve a slot"
+                },
+                {
+                  "id": "D",
+                  "text": "Share your OTP"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Guaranteed high returns with no risk are a major warning sign. Verify the investment and provider independently."
+            },
+            {
+              "id": "investment_scam_02",
+              "number": 2,
+              "category": "Investment Scam",
+              "stage": "basic",
+              "question": "Which is a common warning sign of an investment scam?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Guaranteed returns"
+                },
+                {
+                  "id": "B",
+                  "text": "Clear risk disclosure"
+                },
+                {
+                  "id": "C",
+                  "text": "Verified documentation"
+                },
+                {
+                  "id": "D",
+                  "text": "Independent research"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Promises of guaranteed returns, especially unusually high ones, can indicate fraud."
+            },
+            {
+              "id": "investment_scam_03",
+              "number": 3,
+              "category": "Investment Scam",
+              "stage": "basic",
+              "question": "A stranger says you must pay a fee before withdrawing your investment profits. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Pay immediately"
+                },
+                {
+                  "id": "B",
+                  "text": "Pause and verify the platform and claim independently"
+                },
+                {
+                  "id": "C",
+                  "text": "Send your PIN"
+                },
+                {
+                  "id": "D",
+                  "text": "Borrow money to pay"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Requests for additional payments to unlock supposed profits can be a scam pattern."
+            },
+            {
+              "id": "investment_scam_04",
+              "number": 4,
+              "category": "Investment Scam",
+              "stage": "basic",
+              "question": "Someone pressures you to invest today because the opportunity will disappear in an hour. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Invest immediately"
+                },
+                {
+                  "id": "B",
+                  "text": "Take time to verify the opportunity independently"
+                },
+                {
+                  "id": "C",
+                  "text": "Send an OTP"
+                },
+                {
+                  "id": "D",
+                  "text": "Share your bank password"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Artificial urgency is a common tactic used to prevent careful verification."
+            },
+            {
+              "id": "investment_scam_05",
+              "number": 5,
+              "category": "Investment Scam",
+              "stage": "basic",
+              "question": "What should you research before investing with an unfamiliar platform?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "The provider, regulatory status where relevant, fees, risks, and independent information"
+                },
+                {
+                  "id": "B",
+                  "text": "Only its advertisement"
+                },
+                {
+                  "id": "C",
+                  "text": "Only its social-media followers"
+                },
+                {
+                  "id": "D",
+                  "text": "Only the promised return"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Independent research should consider who provides the service, applicable regulation, costs, risks, and credible information."
+            },
+            {
+              "id": "investment_scam_06",
+              "number": 6,
+              "category": "Investment Scam",
+              "stage": "basic",
+              "question": "A social-media influencer claims a private investment is risk-free. Should you rely only on the claim?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes"
+                },
+                {
+                  "id": "B",
+                  "text": "No"
+                },
+                {
+                  "id": "C",
+                  "text": "Only if many people like it"
+                },
+                {
+                  "id": "D",
+                  "text": "Only if the video is long"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Popularity or endorsements do not prove that an investment is legitimate or risk-free."
+            },
+            {
+              "id": "investment_scam_07",
+              "number": 7,
+              "category": "Investment Scam",
+              "stage": "basic",
+              "question": "Why are guaranteed returns suspicious in investing?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Real investments generally involve uncertainty and risk"
+                },
+                {
+                  "id": "B",
+                  "text": "All investments are guaranteed"
+                },
+                {
+                  "id": "C",
+                  "text": "Guarantees are required by law"
+                },
+                {
+                  "id": "D",
+                  "text": "Risk only applies to banks"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Investment returns can vary, and claims that eliminate all risk should be treated cautiously."
+            }
+          ]
+        },
+        "moderate": {
+          "questionCount": 7,
+          "questions": [
+            {
+              "id": "investment_scam_08",
+              "number": 8,
+              "category": "Investment Scam",
+              "stage": "moderate",
+              "question": "An investment website asks for your banking password to 'activate withdrawals.' What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Provide it"
+                },
+                {
+                  "id": "B",
+                  "text": "Do not provide it and verify the platform independently"
+                },
+                {
+                  "id": "C",
+                  "text": "Send your OTP"
+                },
+                {
+                  "id": "D",
+                  "text": "Share it with the group admin"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Banking passwords are sensitive and should not be disclosed to an unfamiliar investment platform or person."
+            },
+            {
+              "id": "investment_scam_09",
+              "number": 9,
+              "category": "Investment Scam",
+              "stage": "moderate",
+              "question": "A friend sends you an investment link but you are unsure whether the platform is genuine. What is safest?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Invest because a friend shared it"
+                },
+                {
+                  "id": "B",
+                  "text": "Verify the platform independently before sending money"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your PIN"
+                },
+                {
+                  "id": "D",
+                  "text": "Send money to test it"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "A friend's message does not guarantee that a platform is legitimate. Verify independently."
+            },
+            {
+              "id": "investment_scam_10",
+              "number": 10,
+              "category": "Investment Scam",
+              "stage": "moderate",
+              "question": "What is a safer approach to investment decisions?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Research independently and understand risks before investing"
+                },
+                {
+                  "id": "B",
+                  "text": "Trust guaranteed-profit messages"
+                },
+                {
+                  "id": "C",
+                  "text": "Invest under pressure"
+                },
+                {
+                  "id": "D",
+                  "text": "Borrow money because returns are promised"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Research and understanding risk are essential before making investment decisions."
+            },
+            {
+              "id": "investment_scam_11",
+              "number": 11,
+              "category": "Investment Scam",
+              "stage": "moderate",
+              "question": "A platform shows rapidly increasing profits on your screen but asks for another payment to release them. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Pay immediately"
+                },
+                {
+                  "id": "B",
+                  "text": "Stop and verify the platform and withdrawal claim independently"
+                },
+                {
+                  "id": "C",
+                  "text": "Send your OTP"
+                },
+                {
+                  "id": "D",
+                  "text": "Give remote access"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Displayed profits can be fabricated. Additional payment demands should be independently verified."
+            },
+            {
+              "id": "investment_scam_12",
+              "number": 12,
+              "category": "Investment Scam",
+              "stage": "moderate",
+              "question": "Which source is generally better for checking whether an investment provider is legitimate?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Relevant official or regulatory information and independent reliable sources"
+                },
+                {
+                  "id": "B",
+                  "text": "Only an anonymous chat group"
+                },
+                {
+                  "id": "C",
+                  "text": "Only the promoter's advertisement"
+                },
+                {
+                  "id": "D",
+                  "text": "Only a forwarded message"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Official and reliable independent sources provide stronger evidence than promotional or anonymous claims."
+            },
+            {
+              "id": "investment_scam_13",
+              "number": 13,
+              "category": "Investment Scam",
+              "stage": "moderate",
+              "question": "A salesperson says there is no need to read the terms because the profit is guaranteed. What should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Read and verify the terms and risks"
+                },
+                {
+                  "id": "B",
+                  "text": "Invest immediately"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your OTP"
+                },
+                {
+                  "id": "D",
+                  "text": "Ignore all documents"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "You should understand terms, fees, risks, and withdrawal conditions before investing."
+            },
+            {
+              "id": "investment_scam_14",
+              "number": 14,
+              "category": "Investment Scam",
+              "stage": "moderate",
+              "question": "What should you do if an investment opportunity demands secrecy and says not to tell family or advisers?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Treat it as a warning sign and verify independently"
+                },
+                {
+                  "id": "B",
+                  "text": "Invest more"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your password"
+                },
+                {
+                  "id": "D",
+                  "text": "Send an OTP"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Pressure to keep a financial opportunity secret can be a warning sign and should prompt independent verification."
+            }
+          ]
+        },
+        "advanced": {
+          "questionCount": 6,
+          "questions": [
+            {
+              "id": "investment_scam_15",
+              "number": 15,
+              "category": "Investment Scam",
+              "stage": "advanced",
+              "question": "A supposed investment manager asks for remote access to your phone to 'complete verification.' What is safest?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Allow it"
+                },
+                {
+                  "id": "B",
+                  "text": "Do not allow it and verify through an official channel"
+                },
+                {
+                  "id": "C",
+                  "text": "Share your PIN"
+                },
+                {
+                  "id": "D",
+                  "text": "Send your OTP"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "An investment service should not require you to hand an unverified person control of your device."
+            },
+            {
+              "id": "investment_scam_16",
+              "number": 16,
+              "category": "Investment Scam",
+              "stage": "advanced",
+              "question": "Which combination should raise strong concern?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Guaranteed returns + urgency + requests for money or sensitive information"
+                },
+                {
+                  "id": "B",
+                  "text": "Clear risks + independent verification"
+                },
+                {
+                  "id": "C",
+                  "text": "Transparent fees + official documentation"
+                },
+                {
+                  "id": "D",
+                  "text": "Time to research + no pressure"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Multiple warning signs together substantially increase concern about a possible scam."
+            },
+            {
+              "id": "investment_scam_17",
+              "number": 17,
+              "category": "Investment Scam",
+              "stage": "advanced",
+              "question": "A website uses professional graphics and testimonials. Does that prove an investment is legitimate?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Yes"
+                },
+                {
+                  "id": "B",
+                  "text": "No"
+                },
+                {
+                  "id": "C",
+                  "text": "Only if the logo is familiar"
+                },
+                {
+                  "id": "D",
+                  "text": "Only if the returns are high"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Professional appearance and testimonials can be fabricated and do not prove legitimacy."
+            },
+            {
+              "id": "investment_scam_18",
+              "number": 18,
+              "category": "Investment Scam",
+              "stage": "advanced",
+              "question": "If you suspect an investment scam after sending money, what should you do?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Ignore it"
+                },
+                {
+                  "id": "B",
+                  "text": "Contact your bank/payment provider and use appropriate official reporting channels promptly"
+                },
+                {
+                  "id": "C",
+                  "text": "Send more money"
+                },
+                {
+                  "id": "D",
+                  "text": "Delete all records"
+                }
+              ],
+              "correctAnswer": "B",
+              "explanation": "Prompt reporting and contacting the relevant financial service can help address suspicious transactions."
+            },
+            {
+              "id": "investment_scam_19",
+              "number": 19,
+              "category": "Investment Scam",
+              "stage": "advanced",
+              "question": "What is a sensible rule before investing in an unfamiliar opportunity?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Never invest under pressure; verify independently and understand the risks"
+                },
+                {
+                  "id": "B",
+                  "text": "Invest first and research later"
+                },
+                {
+                  "id": "C",
+                  "text": "Trust guaranteed returns"
+                },
+                {
+                  "id": "D",
+                  "text": "Share credentials to speed up approval"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Independent verification, risk awareness, and avoiding pressure are safer investment habits."
+            },
+            {
+              "id": "investment_scam_20",
+              "number": 20,
+              "category": "Investment Scam",
+              "stage": "advanced",
+              "question": "Which statement is safest about investment returns?",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Higher potential returns generally come with some level of risk; guarantees deserve scrutiny"
+                },
+                {
+                  "id": "B",
+                  "text": "Every investment has guaranteed profit"
+                },
+                {
+                  "id": "C",
+                  "text": "High returns are always safe"
+                },
+                {
+                  "id": "D",
+                  "text": "Risk disappears when a promoter says so"
+                }
+              ],
+              "correctAnswer": "A",
+              "explanation": "Investment outcomes are uncertain, and claims that remove all risk should be treated with caution."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "result_logic": {
+    "onAnswer": [
+      "Compare selected option id with question.correctAnswer",
+      "If correct, add 1 point",
+      "Lock the submitted answer",
+      "Show explanation",
+      "Enable Next Question"
+    ],
+    "onComplete": [
+      "Calculate correct answers",
+      "Calculate percentage",
+      "Calculate category-wise scores",
+      "Assign vulnerability level",
+      "Display results and personalized recommendations"
+    ]
+  }
+}

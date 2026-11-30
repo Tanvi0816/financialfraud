@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | CyberSafe Delhi</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--ink:#14213d;--paper:#f6f7fb;--card:#fff;--line:#d9deea;--alarm:#d7263d;--safe:#1b7f5c;--amber:#f2a900;--mute:#5b6478;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--ink:#e8ecf7;--paper:#0f1626;--card:#18223a;--line:#2b3858;--mute:#a3adc4;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:16px/1.55 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink);display:grid;place-items:center;padding:16px}
+main{width:100%;max-width:440px}
+.sos{background:var(--alarm);color:#fff;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:.92rem}
+.sos a{color:#fff;font-weight:700}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+h1{font-size:1.4rem;margin:0 0 4px}.hd{padding:18px 20px 0}.hd p{margin:0;color:var(--mute);font-size:.9rem}
+[role=tablist]{display:flex;margin-top:14px;border-bottom:1px solid var(--line)}
+[role=tab]{flex:1;font:inherit;font-weight:700;padding:12px;border:0;background:none;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent}
+[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--alarm)}
+form{padding:18px 20px 20px}
+label{display:block;font-size:.88rem;margin:12px 0 3px}
+input{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+.pw{position:relative}.pw button{position:absolute;right:4px;top:4px;padding:6px 10px;font-size:.82rem}
+button{font:inherit;cursor:pointer;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:6px;padding:10px 14px}
+button.p{background:var(--ink);color:var(--paper);width:100%;margin-top:16px}button:disabled{opacity:.6;cursor:wait}
+button.lk{border:0;background:none;text-decoration:underline;padding:6px 0;width:auto}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#err{min-height:1.4em;color:var(--alarm);font-size:.9rem;margin-top:10px}
+.note{font-size:.82rem;color:var(--mute);margin-top:10px}.row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="sos"><strong>Scammed right now?</strong> You do not need an account. Call <a href="tel:1930">1930</a> or <a href="report-fraud.html">open the guided helpline</a>.</div>
+<div class="box">
+<div class="hd"><h1>CyberSafe Delhi</h1><p>Sign in to save your progress, or manage the platform.</p>
+<div role="tablist" aria-label="Account type">
+<button role="tab" id="tp" aria-selected="true" aria-controls="f">Public</button>
+<button role="tab" id="ta" aria-selected="false" aria-controls="f">Admin (Cybercell)</button>
+</div></div>
+<form id="f" role="tabpanel" novalidate>
+<div id="gName" hidden><label for="name">Full name</label><input id="name" autocomplete="name"></div>
+<div id="gPhone" hidden><label for="phone">Mobile number</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" maxlength="14"></div>
+<label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+<label for="pw">Password</label>
+<div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" id="eye" aria-label="Show password">Show</button></div>
+<div id="gOtp" hidden><label for="otp">2FA code</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></div>
+<div id="err" role="alert"></div>
+<button class="p" id="go" type="submit">Sign in</button>
+<div class="row" id="pubRow"><button type="button" class="lk" id="sw">Create an account</button><button type="button" class="lk" id="guest">Continue as guest</button></div>
+<p class="note" id="admNote" hidden>Admin accounts are created by the cybercell IT team. There is no sign-up here.</p>
+</form>
+</div>
+</main>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+let role="public",reg=false;
+const params=new URLSearchParams(location.search);
+// only allow a plain page name in the same folder (blocks open-redirect tricks)
+const next=/^[\w-]+\.html$/.test(params.get("next")||"")?params.get("next"):null;
+const u0=Auth.user();if(u0&&u0.role!=="guest")location.replace(next||Auth.home(u0.role));
+
+function ui(){
+  const pub=role==="public";
+  $("#tp").setAttribute("aria-selected",pub);$("#ta").setAttribute("aria-selected",!pub);
+  $("#gName").hidden=$("#gPhone").hidden=!(pub&&reg);$("#pubRow").hidden=!pub;$("#admNote").hidden=pub;$("#gOtp").hidden=true;
+  $("#go").textContent=pub&&reg?"Create account":"Sign in";$("#sw").textContent=reg?"I already have an account":"Create an account";
+  $("#pw").autocomplete=pub&&reg?"new-password":"current-password";$("#err").textContent="";
+}
+$("#tp").onclick=()=>{role="public";ui()};$("#ta").onclick=()=>{role="admin";reg=false;ui()};
+$("#sw").onclick=()=>{reg=!reg;ui()};
+$("#eye").onclick=()=>{const p=$("#pw"),s=p.type==="password";p.type=s?"text":"password";$("#eye").textContent=s?"Hide":"Show"};
+$("#guest").onclick=async()=>{await Auth.guest();location.href=next||Auth.home("guest")};
+
+$("#f").onsubmit=async e=>{
+  e.preventDefault();const err=$("#err"),btn=$("#go");err.textContent="";
+  const email=$("#email").value.trim(),password=$("#pw").value,name=$("#name").value.trim(),phone="";
+  if(!/^\S+@\S+\.\S+$/.test(email)){err.textContent="Enter a valid email.";return}
+  if(!password){err.textContent="Enter your password.";return}
+  if(role==="public"&&reg){
+    if(name.length<2){err.textContent="Enter your name.";return}
+    phone=$("#phone").value.replace(/[\s-]/g,"").replace(/^(\+91|0)/,"");
+    if(!/^[6-9]\d{9}$/.test(phone)){err.textContent="Enter a valid 10-digit Indian mobile number.";return}
+    if(password.length<10||!/[a-z]/i.test(password)||!/\d/.test(password)){err.textContent="Use at least 10 characters with letters and a number.";return}
+  }
+  btn.disabled=true;
+  try{
+    const me=role==="public"&&reg?await Auth.register({name,phone,email,password}):await Auth.login(role,{email,password,otp:$("#otp").value.trim()});
+    location.href=(role==="admin"?null:next)||Auth.home(me.role);
+  }catch(x){
+    if(x.mfa){$("#gOtp").hidden=false;$("#otp").focus()}
+    err.textContent=x.message||"Something went wrong.";
+  }finally{btn.disabled=false}
+};
+ui();
+</script>
+</body>
+</html>

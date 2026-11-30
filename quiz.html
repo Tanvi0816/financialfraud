@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberSafe Quiz</title>
+<style>
+body{font-family:system-ui;max-width:640px;margin:0 auto;padding:20px;background:#f4f7fc;color:#0f1b33}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff}
+.ok{background:#dcfce7;border-color:#16a34a}.bad{background:#fee2e2;border-color:#ef4444}
+.pri{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 18px;margin-top:10px}
+#bar{height:8px;background:#dbe4f5;border-radius:9px}#fill{height:100%;width:0;background:#2563eb;border-radius:9px;transition:.3s}
+#exp{margin-top:10px;padding:10px;background:#eef4ff;border-radius:8px;display:none}
+</style></head><body>
+<h1>🛡️ CyberSafe Quiz</h1><div id="app">Loading…</div>
+<script>
+let DATA, qs=[], i=0, score=0, locked=false, cat=null, byCat={};
+const app=document.getElementById('app');
+
+fetch('cybersafe_delhi_quiz_assessment.json')
+  .then(r=>r.json()).then(d=>{DATA=d;menu()})
+  .catch(()=>app.textContent='Could not load quiz file. Run on a server, not file://');
+
+function menu(){
+  app.innerHTML='<h3>Choose a category</h3>'+
+   DATA.categories.map(c=>`<button class="opt" onclick="start('${c.id}')">${c.name} (20 questions)</button>`).join('')+
+   '<button class="opt" onclick="start(\'all\')">🎯 Full assessment (all categories)</button>';
+}
+function flat(c){ // basic -> moderate -> advanced
+  return ['basic','moderate','advanced'].flatMap(s=>c.stages[s].questions);
+}
+function start(id){
+  cat=id; i=0; score=0; byCat={};
+  const cats=id==='all'?DATA.categories:DATA.categories.filter(c=>c.id===id);
+  qs=cats.flatMap(flat); show();
+}
+function show(){
+  locked=false; const q=qs[i];
+  app.innerHTML=`<div id="bar"><div id="fill" style="width:${i/qs.length*100}%"></div></div>
+  <p>Question ${i+1} of ${qs.length} · Score ${score} · ${q.stage}</p>
+  <h3>${q.question}</h3>`+
+  q.options.map(o=>`<button class="opt" data-id="${o.id}" onclick="pick('${o.id}')">${o.id}. ${o.text}</button>`).join('')+
+  '<div id="exp"></div><button class="pri" id="nx" style="display:none" onclick="next()">Next →</button>';
+}
+function pick(id){
+  if(locked) return; locked=true; const q=qs[i];
+  const right=id===q.correctAnswer;
+  if(right) score++;
+  byCat[q.category]=byCat[q.category]||{c:0,t:0}; byCat[q.category].t++; if(right) byCat[q.category].c++;
+  document.querySelectorAll('.opt').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.id===q.correctAnswer) b.classList.add('ok');
+    else if(b.dataset.id===id) b.classList.add('bad');
+  });
+  const e=document.getElementById('exp'); e.style.display='block';
+  e.textContent=(right?'✅ Correct. ':'❌ Wrong. ')+q.explanation;
+  document.getElementById('nx').style.display='inline-block';
+}
+function next(){ i++; i<qs.length?show():result(); }
+function result(){
+  const pct=Math.round(score/qs.length*100);
+  const lvl=DATA.assessment_config.scoring.risk_levels.find(r=>pct>=r.min_percentage&&pct<=r.max_percentage).label;
+  app.innerHTML=`<h2>${score}/${qs.length} (${pct}%)</h2><h3>${lvl}</h3>`+
+   Object.entries(byCat).map(([k,v])=>`<p>${k}: ${Math.round(v.c/v.t*100)}%</p>`).join('')+
+   '<button class="pri" onclick="start(cat)">Retry</button> <button class="pri" onclick="menu()">Home</button> <a href="Home.html">Back to site</a>';
+}
+</script></body></html>
