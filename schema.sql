@@ -34,7 +34,15 @@ create table audit_log (
 -- New signups are ALWAYS 'public'. Admins are promoted by hand:
 --   update profiles set role='admin' where id = '<uuid>';
 create function handle_new_user() returns trigger language plpgsql security definer as $$
-begin insert into profiles(id,name,phone) values (new.id, coalesce(new.raw_user_meta_data->>'name','User'), new.raw_user_meta_data->>'phone'); return new; end $$;
+begin
+  insert into profiles(id, name, phone)
+  values (
+    new.id,
+    coalesce(nullif(new.raw_user_meta_data->>'name', ''), 'User'),
+    nullif(new.raw_user_meta_data->>'phone', '')
+  );
+  return new;
+end $$;
 create trigger on_signup after insert on auth.users for each row execute function handle_new_user();
 
 create function is_admin() returns boolean language sql security definer stable as $$

@@ -48,8 +48,8 @@ window.CS_CONFIG = {
      Auth.home(role) returns the page for that role after sign-in. */
   REDIRECT: {
     login:  "login.html",
-    guest:  "Home.html",
-    public: "Home.html",
+    guest:  "index.html",
+    public: "index.html",
     admin:  "Helpline.html#admin"
   }
 };

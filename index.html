@@ -101,14 +101,26 @@ footer small{display:block;margin-top:24px;opacity:.7;border-top:1px solid rgba(
 @media(max-width:1000px){.hero .wrap{grid-template-columns:1fr}.stage{height:380px}.checker{margin:0 auto}.grid5{grid-template-columns:repeat(2,1fr)}.scams{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(3,1fr)}.nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--navy);margin:0;padding:12px 20px}.nav ul.open{display:flex}.menu{display:block;margin-left:auto}.nav .wrap>.btn{display:none}}
 @media(max-width:640px){.grid5,.steps,.dd{grid-template-columns:1fr}.scams{grid-template-columns:repeat(2,1fr)}.help{grid-template-columns:repeat(2,1fr)}footer .cols{grid-template-columns:1fr 1fr}.stage{height:340px}.msg{width:160px;font-size:11px}.m3,.m5{display:none}.alert{flex-wrap:wrap}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.modal-bg{position:fixed;inset:0;background:rgba(15,27,51,.65);display:none;place-items:center;padding:16px;z-index:60}
+.modal-bg.on{display:grid}
+.modal{background:#fff;color:#0f1b33;max-width:560px;width:100%;border-radius:16px;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.35);max-height:90vh;overflow-y:auto;position:relative}
+.modal h3{margin:0 0 8px;font-size:1.3rem}
+.modal .x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:1.3rem;cursor:pointer;color:#475569}
+.modal ul{padding-left:18px;margin:8px 0 14px}
+.modal li{margin:5px 0}
+.chat-box{background:#f4f7fc;border:1px solid #dbe4f5;border-radius:10px;padding:12px;max-height:220px;overflow-y:auto;margin:10px 0;font-size:14px}
+.chat-msg{margin:6px 0;padding:8px 10px;border-radius:8px;background:#fff;border:1px solid #e2e8f0}
+.chat-msg.u{background:#dbeafe;border-color:#bfdbfe;text-align:right}
+.dash-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e2e8f0;font-size:14px}
 </style>
 </head>
 <body>
 <div class="sos">🚨 Lost money to fraud? <a href="Helpline.html"><b>Call 1930 / see all helplines →</b></a></div><header class="nav"><div class="wrap">
  <a class="logo" href="#home"><svg width="34" height="38" viewBox="0 0 34 38"><path d="M17 2 3 7v10c0 9 6 16 14 19 8-3 14-10 14-19V7z" fill="#2563eb" stroke="#38bdf8" stroke-width="2"/><path d="m11 18 4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>CyberSafe<small>Delhi</small></span></a>
- <ul id="links"><li><a class="on" href="#home">Home</a></li><li><a href="#learn">Learn</a></li><li><a href="#tools">Tools</a></li><li><a href="#assess">Assessment</a></li><li><a href="#dash">Dashboard</a></li><li><a href="#resources">Resources</a></li><li><a href="#about">About</a></li></ul>
+ <ul id="links"><li><a class="on" href="#home">Home</a></li><li><a href="#learn">Learn</a></li><li><a href="#tools">Tools</a></li><li><a href="#assess">Assessment</a></li><li><a href="#dash" id="navDash">Dashboard</a></li><li><a href="#resources">Resources</a></li><li><a href="#about">About</a></li></ul>
  <button class="btn b-out" id="lang" aria-label="Change language">🌐 EN</button>
- <button class="btn b-out">Login</button><button class="btn b-pri">Sign Up</button>
+ <span id="navAuth" style="display:flex;gap:8px;align-items:center"><a class="btn b-out" href="login.html">Login</a><a class="btn b-pri" href="login.html">Sign Up</a></span>
  <button class="menu" id="menu" aria-label="Menu">☰</button>
 </div></header>
 
@@ -119,7 +131,7 @@ footer small{display:block;margin-top:24px;opacity:.7;border-top:1px solid rgba(
    <div class="pill">🛡️ Financial Fraud Awareness &amp; Prevention Platform · Delhi Cyber Cell</div>
    <h1 id="h1">Stay Alert. Stay Safe. Be <span>Scam Smart.</span></h1>
    <p class="lead" id="lead">Learn, assess and protect yourself from UPI scams, OTP fraud, phishing, QR code scams, remote access scams and investment fraud. Built for the citizens of Delhi.</p>
-   <div class="cta"><button class="btn b-pri b-lg" onclick="go('learn')">Get Started →</button><button class="btn b-out b-lg" onclick="toast('Demo video coming soon')">▶ Watch Demo</button></div>
+   <div class="cta"><button class="btn b-pri b-lg" onclick="go('learn')">Get Started →</button><button class="btn b-out b-lg" id="watchDemo">▶ Quick Tour</button></div>
    <div class="trust"><span>👥 <b data-n="10000">0</b>+ citizens learning</span><span>⭐⭐⭐⭐⭐ 4.8/5</span></div>
   </div>
   <div class="stage" aria-hidden="true">
@@ -144,10 +156,10 @@ footer small{display:block;margin-top:24px;opacity:.7;border-top:1px solid rgba(
 
 <div class="wrap">
  <div class="grid5" id="learn">
-  <a class="fc" href="#learn"><div class="ic" style="background:#dbeafe">📘</div><h3>Learn &amp; Practice</h3><p>Real-life scam scenarios and interactive lessons.</p><span class="go">→</span></a>
+  <a class="fc" href="#resources"><div class="ic" style="background:#dbeafe">📘</div><h3>Learn &amp; Practice</h3><p>Real-life scam scenarios and interactive lessons.</p><span class="go">→</span></a>
   <a class="fc" href="#tools" onclick="document.getElementById('ta').focus()"><div class="ic" style="background:#fce7f3">🔎</div><h3>Check Messages</h3><p>Detects suspicious messages and explains why.</p><span class="go">→</span></a>
   <a class="fc" href="#assess"><div class="ic" style="background:#dcfce7">🛡️</div><h3>Assess Your Risk</h3><p>Find out how vulnerable you are to different frauds.</p><span class="go">→</span></a>
-  <a class="fc" href="#dash"><div class="ic" style="background:#ede9fe">🤖</div><h3>Safety Assistant</h3><p>Ask in English, Hindi or Hinglish and get tailored guidance.</p><span class="go">→</span></a>
+  <a class="fc" href="#dash" id="openAsst"><div class="ic" style="background:#ede9fe">🤖</div><h3>Safety Assistant</h3><p>Ask in English, Hindi or Hinglish and get tailored guidance.</p><span class="go">→</span></a>
   <a class="fc" href="Helpline.html"><div class="ic" style="background:#ffedd5">🎧</div><h3>Official Help</h3><p>Verified helplines and reporting channels.</p><span class="go">→</span></a>
  </div>
 
@@ -165,12 +177,12 @@ footer small{display:block;margin-top:24px;opacity:.7;border-top:1px solid rgba(
  <section class="s" id="resources">
   <h2>Common financial scams you should know</h2><p class="sub">Tap a scam to learn how it works and practise with real scenarios.</p>
   <div class="scams">
-   <a class="sc" href="#learn"><div class="ic" style="background:#fee2e2">✉️</div><h4>Phishing</h4><p>Fake links, emails and messages.</p></a>
-   <a class="sc" href="#learn"><div class="ic" style="background:#e0e7ff">💸</div><h4>UPI scams</h4><p>Fake payment and collect requests.</p></a>
-   <a class="sc" href="#learn"><div class="ic" style="background:#ede9fe">🔢</div><h4>OTP scams</h4><p>Fraudsters asking for verification codes.</p></a>
-   <a class="sc" href="#learn"><div class="ic" style="background:#fef3c7">▦</div><h4>QR code scams</h4><p>Fake QR codes and payment traps.</p></a>
-   <a class="sc" href="#learn"><div class="ic" style="background:#d1fae5">🖥️</div><h4>Remote access</h4><p>Tricking you to install AnyDesk-type apps.</p></a>
-   <a class="sc" href="#learn"><div class="ic" style="background:#fce7f3">📈</div><h4>Investment scams</h4><p>Fake schemes promising high returns.</p></a>
+   <a class="sc" href="#resources" data-scam="phishing"><div class="ic" style="background:#fee2e2">✉️</div><h4>Phishing</h4><p>Fake links, emails and messages.</p></a>
+   <a class="sc" href="#resources" data-scam="upi"><div class="ic" style="background:#e0e7ff">💸</div><h4>UPI scams</h4><p>Fake payment and collect requests.</p></a>
+   <a class="sc" href="#resources" data-scam="otp"><div class="ic" style="background:#ede9fe">🔢</div><h4>OTP scams</h4><p>Fraudsters asking for verification codes.</p></a>
+   <a class="sc" href="#resources" data-scam="qr_code"><div class="ic" style="background:#fef3c7">▦</div><h4>QR code scams</h4><p>Fake QR codes and payment traps.</p></a>
+   <a class="sc" href="#resources" data-scam="remote_access"><div class="ic" style="background:#d1fae5">🖥️</div><h4>Remote access</h4><p>Tricking you to install AnyDesk-type apps.</p></a>
+   <a class="sc" href="#resources" data-scam="investment_scam"><div class="ic" style="background:#fce7f3">📈</div><h4>Investment scams</h4><p>Fake schemes promising high returns.</p></a>
   </div>
  </section>
 
@@ -213,6 +225,18 @@ footer small{display:block;margin-top:24px;opacity:.7;border-top:1px solid rgba(
 </div></footer>
 <div id="toast"></div>
 
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <button class="x" id="mClose" aria-label="Close">✕</button>
+    <h3 id="mTitle"></h3>
+    <div id="mBody"></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+
+
 <script>
 const $=s=>document.querySelector(s),T=$('#toast');
 function toast(t){T.textContent=t;T.classList.add('on');setTimeout(()=>T.classList.remove('on'),2200)}
@@ -240,6 +264,121 @@ $('#an').onclick=()=>{const v=ta.value.trim(),r=$('#res');r.style.display='block
 (function(){const c=$('#net'),x=c.getContext('2d');let w,h,P=[];function rs(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;P=Array.from({length:Math.min(70,w/18|0)},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
  rs();addEventListener('resize',rs);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  (function d(){x.clearRect(0,0,w,h);P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;x.fillStyle='#38bdf8';x.fillRect(p.x,p.y,2.5,2.5);for(let j=i+1;j<P.length;j++){const q=P[j],dx=p.x-q.x,dy=p.y-q.y,D=dx*dx+dy*dy;if(D<14000){x.strokeStyle='rgba(56,189,248,'+(.35-D/40000)+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});requestAnimationFrame(d)})()})();
+
+// Auth navbar wiring
+(function(){
+  const box=$('#navAuth'), u=window.Auth&&Auth.user();
+  if(!box) return;
+  if(u && u.role!=='guest'){
+    box.innerHTML=`<span style="color:#cbd5e1;font-size:13px">Hi, <b>${u.name.replace(/[<>&"]/g,'')}</b></span>`+
+      (Auth.can('alerts:write')?`<a class="btn b-out" href="Helpline.html#admin">Admin</a>`:'')+
+      `<button class="btn b-out" id="navOut">Sign out</button>`;
+    $('#navOut').onclick=()=>Auth.logout();
+  }
+})();
+
+// Load live alerts from Supabase if available
+(async function(){
+  if(window.CS_CONFIG&&CS_CONFIG.MODE==='supabase'&&window.Auth){
+    try{
+      const {data,error}=await Auth.db().from('alerts').select('title,details').eq('active',true).order('created_at',{ascending:false}).limit(8);
+      if(!error&&data&&data.length){
+        A.length=0;
+        data.forEach(a=>A.push(a.title+': '+a.details));
+        $('#allAlerts').innerHTML=A.map(a=>'<li>⚠️ '+a.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]))+'</li>').join('');
+        $('#tick').textContent=A[0];
+      }
+    }catch(e){}
+  }
+})();
+
+// Modal helper
+const mBg=$('#modalBg'), mTitle=$('#mTitle'), mBody=$('#mBody');
+function openModal(t, html){ mTitle.textContent=t; mBody.innerHTML=html; mBg.classList.add('on'); }
+$('#mClose').onclick=()=>mBg.classList.remove('on');
+mBg.onclick=e=>{if(e.target===mBg)mBg.classList.remove('on')};
+
+// Scam learn modals -> deep link to quiz.html?cat=<id>
+const SCAMS={
+  phishing:{n:'Phishing & Fake KYC',d:'Scammers send urgent SMS, WhatsApp messages, or emails with look-alike bank/courier links to steal logins or card details.',f:['Look-alike domains (e.g. sbi-update.in instead of official bank site)','Urgent threats that your account or KYC will be blocked today','Asks for password, PIN, or card details via a link'],s:'Never click links in unexpected SMS. Open your bank app directly or type the official URL.',q:'phishing'},
+  upi:{n:'UPI & Collect Request Scams',d:'Fraudsters send a "Receive Money" link or collect request and trick you into entering your UPI PIN.',f:['Claims you must enter UPI PIN to receive a refund, prize, or OLX payment','Requests a small "verification fee" first'],s:'UPI PIN is ONLY for sending money—never for receiving. Decline unknown collect requests.',q:'upi'},
+  otp:{n:'OTP & Fake Bank Call Scams',d:'Callers pretend to be bank support, KYC officers, or courier staff and ask for your OTP to "cancel" a transaction or update details.',f:['Asks you to read out a 4- or 6-digit OTP','Threatens immediate card block unless you share the code'],s:'Hang up immediately. Banks never ask for OTP, CVV, or PIN.',q:'otp'},
+  qr_code:{n:'QR Code Scams',d:'Scammers send a QR code on WhatsApp saying "scan this to receive ₹5,000". Scanning it actually initiates a payment from your account.',f:['Anyone asking you to scan a QR code to receive money','Pre-filled payment screen asking for your UPI PIN'],s:'Only scan QR codes when YOU are paying a verified merchant.',q:'qr_code'},
+  remote_access:{n:'Remote Access App Scams',d:'Fake customer-care numbers (often found on search ads) instruct you to install AnyDesk, TeamViewer, or QuickSupport so they can see your screen and OTPs.',f:['Asks you to download a screen-sharing app and share the 9-digit code','Customer care number found via Google search instead of official bank app'],s:'Never install screen-sharing apps for strangers. Uninstall immediately if tricked and call 1930.',q:'remote_access'},
+  investment_scam:{n:'Investment & Task Scams',d:'Telegram/WhatsApp groups promise guaranteed daily returns in stocks, crypto, or liking videos, then block withdrawals and demand "tax/release fees".',f:['Guaranteed 20–30% returns with zero risk','Asks for upfront deposits or "withdrawal tax"'],s:'Verify SEBI registration before investing. Stop paying if withdrawals are blocked.',q:'investment_scam'}
+};
+document.querySelectorAll('[data-scam]').forEach(el=>{
+  el.onclick=e=>{
+    e.preventDefault();
+    const s=SCAMS[el.dataset.scam]; if(!s)return;
+    openModal(s.n, `<p>${s.d}</p><b>Red flags:</b><ul>${s.f.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>What to do:</b> ${s.s}</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn b-pri" href="quiz.html?cat=${s.q}">Take ${s.n.split(' ')[0]} Quiz →</a><a class="btn b-out" href="Helpline.html" style="color:#0f1b33;border-color:#cbd5e1">Report Fraud</a></div>`);
+  };
+});
+
+// Quick Tour modal
+$('#watchDemo').onclick=()=>openModal('How CyberSafe Delhi Works',`
+  <ol style="padding-left:18px;line-height:1.7">
+    <li><b>Learn & Check:</b> Paste any suspicious SMS or WhatsApp text into the <a href="#tools" onclick="mBg.classList.remove('on')" style="color:#2563eb;text-decoration:underline">Message Checker</a> or tap a scam card to see red flags.</li>
+    <li><b>Test Your Risk:</b> Take a 20-question category quiz or the 120-question full assessment in <a href="quiz.html" style="color:#2563eb;text-decoration:underline">Quiz</a>.</li>
+    <li><b>Act in the Golden Hour:</b> If scammed, open <a href="Helpline.html" style="color:#2563eb;text-decoration:underline">Guided Helpline</a>, call <b>1930</b>, and generate a complaint summary.</li>
+  </ol>`);
+
+// Dashboard & Safety Assistant modal
+async function openDash(focusChat){
+  let rows='', repRows='';
+  try{
+    const u=window.Auth&&Auth.user();
+    if(u&&u.role!=='guest'&&window.CS_CONFIG.MODE==='supabase'){
+      const {data}=await Auth.db().from('quiz_attempts').select('category,score,total,risk_level,created_at').eq('user_id',u.id).order('created_at',{ascending:false}).limit(5);
+      if(data&&data.length) rows=data.map(r=>`<div class="dash-row"><span><b>${r.category}</b> (${r.risk_level||''})</span><span>${r.score}/${r.total}</span></div>`).join('');
+      const {data:reps}=await Auth.db().from('fraud_reports').select('id,fraud_type,status,created_at').eq('user_id',u.id).order('created_at',{ascending:false}).limit(5);
+      if(reps&&reps.length) repRows=reps.map(r=>`<div class="dash-row"><span><b>#${r.id} · ${r.fraud_type}</b> (${r.status||'new'})</span><span>${(r.created_at||'').slice(0,10)}</span></div>`).join('');
+    }
+  }catch(e){}
+  if(!rows){
+    try{
+      const h=JSON.parse(localStorage.getItem('cs_quiz_history')||'[]').slice(0,5);
+      if(h.length) rows=h.map(r=>`<div class="dash-row"><span><b>${r.category}</b> (${r.risk_level||''})</span><span>${r.score}/${r.total}</span></div>`).join('');
+    }catch(e){}
+  }
+  if(!repRows){
+    try{
+      const rh=JSON.parse(localStorage.getItem('cs_reports')||'[]').slice(0,5);
+      if(rh.length) repRows=rh.map(r=>`<div class="dash-row"><span><b>${r.fraud_type}</b></span><span>${(r.created_at||'').slice(0,10)}</span></div>`).join('');
+    }catch(e){}
+  }
+  openModal('Dashboard & Safety Assistant',`
+    <div><b>Recent Quiz Scores</b>${rows||'<p style="color:#475569;font-size:14px">No quiz attempts yet. <a href="quiz.html" style="color:#2563eb;text-decoration:underline">Take a quiz →</a></p>'}</div>
+    <hr style="border:0;border-top:1px solid #e2e8f0;margin:14px 0">
+    <div><b>Saved Fraud Reports</b>${repRows||'<p style="color:#475569;font-size:14px">No saved reports yet. <a href="Helpline.html#evidence" style="color:#2563eb;text-decoration:underline">Open Guided Helpline →</a></p>'}</div>
+    <hr style="border:0;border-top:1px solid #e2e8f0;margin:14px 0">
+    <b>🤖 Safety Assistant (EN / HI / Hinglish)</b>
+    <div class="chat-box" id="cBox"><div class="chat-msg">Ask me anything—e.g. "Someone asked for my UPI PIN", "Mera OTP chala gaya", or "Digital arrest call aaya hai".</div></div>
+    <div style="display:flex;gap:8px"><input id="cIn" placeholder="Type your question…" style="flex:1;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit"><button class="btn b-pri" id="cSend">Ask</button></div>
+  `);
+  const reply=q=>{
+    const t=q.toLowerCase();
+    if(/lost|paise|money|kat|debit|fraud|scam ho|cut/.test(t)) return '🚨 Call <b>1930</b> immediately (first hour is critical), block your card/UPI via your bank app, and file at <a href="https://cybercrime.gov.in" target="_blank" style="color:#2563eb">cybercrime.gov.in</a>. <a href="Helpline.html" style="color:#2563eb">Open Guided Helpline →</a>';
+    if(/upi|qr|pin|collect/.test(t)) return '💸 Never enter your UPI PIN or scan a QR code to RECEIVE money. Decline unknown collect requests immediately.';
+    if(/otp|kyc|bank call|cvv/.test(t)) return '🔢 Banks never ask for OTP, PIN, or CVV over call/SMS. If you shared an OTP, block your card/UPI right away and call <b>1930</b>.';
+    if(/arrest|cbi|police|customs|parcel|video/.test(t)) return '⚖️ No police, CBI, or customs agency ever conducts a "digital arrest" on video call. Hang up, do not pay, and report at <b>1930</b>.';
+    if(/anydesk|teamviewer|quicksupport|app/.test(t)) return '🖥️ Disconnect internet, uninstall the remote-access app after taking screenshots, change banking passwords from another phone, and call <b>1930</b>.';
+    return '🛡️ Verify via your bank’s official app/website, never share OTP/PIN, and if money is lost call <b>1930</b> or open the <a href="Helpline.html" style="color:#2563eb">Guided Helpline</a>.';
+  };
+  const send=()=>{
+    const inp=$('#cIn'), v=inp.value.trim(); if(!v)return; inp.value='';
+    const b=$('#cBox');
+    const uDiv=document.createElement('div'); uDiv.className='chat-msg u'; uDiv.textContent=v; b.appendChild(uDiv);
+    const aDiv=document.createElement('div'); aDiv.className='chat-msg'; aDiv.innerHTML=reply(v); b.appendChild(aDiv);
+    b.scrollTop=b.scrollHeight;
+  };
+  $('#cSend').onclick=send;
+  $('#cIn').onkeydown=e=>{if(e.key==='Enter')send()};
+  if(focusChat) setTimeout(()=>$('#cIn').focus(), 50);
+}
+$('#navDash').onclick=e=>{e.preventDefault();openDash(false)};
+$('#openAsst').onclick=e=>{e.preventDefault();openDash(true)};
+
 </script>
 </body>
 </html>

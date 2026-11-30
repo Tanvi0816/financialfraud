@@ -15,6 +15,8 @@ main{width:100%;max-width:440px}
 .sos{background:var(--alarm);color:#fff;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:.92rem}
 .sos a{color:#fff;font-weight:700}
 .box{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.top-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.9rem}
+.top-nav a{color:var(--ink);text-decoration:none;font-weight:700}
 h1{font-size:1.4rem;margin:0 0 4px}.hd{padding:18px 20px 0}.hd p{margin:0;color:var(--mute);font-size:.9rem}
 [role=tablist]{display:flex;margin-top:14px;border-bottom:1px solid var(--line)}
 [role=tab]{flex:1;font:inherit;font-weight:700;padding:12px;border:0;background:none;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent}
@@ -28,13 +30,15 @@ button.p{background:var(--ink);color:var(--paper);width:100%;margin-top:16px}but
 button.lk{border:0;background:none;text-decoration:underline;padding:6px 0;width:auto}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 #err{min-height:1.4em;color:var(--alarm);font-size:.9rem;margin-top:10px}
+#err.ok{color:var(--safe)}
 .note{font-size:.82rem;color:var(--mute);margin-top:10px}.row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:10px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<div class="sos"><strong>Scammed right now?</strong> You do not need an account. Call <a href="tel:1930">1930</a> or <a href="report-fraud.html">open the guided helpline</a>.</div>
+<div class="top-nav"><a href="index.html">← Back to Home</a><a href="Helpline.html">Helpline</a></div>
+<div class="sos"><strong>Scammed right now?</strong> You do not need an account. Call <a href="tel:1930">1930</a> or <a href="Helpline.html">open the guided helpline</a>.</div>
 <div class="box">
 <div class="hd"><h1>CyberSafe Delhi</h1><p>Sign in to save your progress, or manage the platform.</p>
 <div role="tablist" aria-label="Account type">
@@ -55,14 +59,16 @@ button.lk{border:0;background:none;text-decoration:underline;padding:6px 0;width
 </form>
 </div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="auth.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 let role="public",reg=false;
 const params=new URLSearchParams(location.search);
-// only allow a plain page name in the same folder (blocks open-redirect tricks)
-const next=/^[\w-]+\.html$/.test(params.get("next")||"")?params.get("next"):null;
+// only allow a plain page name (with optional #hash) in the same folder (blocks open-redirect tricks)
+const rawNext=params.get("next")||"";
+const next=/^[\w-]+\.html(#[\w-]+)?$/.test(rawNext)?rawNext:null;
 const u0=Auth.user();if(u0&&u0.role!=="guest")location.replace(next||Auth.home(u0.role));
 
 function ui(){
@@ -70,7 +76,7 @@ function ui(){
   $("#tp").setAttribute("aria-selected",pub);$("#ta").setAttribute("aria-selected",!pub);
   $("#gName").hidden=$("#gPhone").hidden=!(pub&&reg);$("#pubRow").hidden=!pub;$("#admNote").hidden=pub;$("#gOtp").hidden=true;
   $("#go").textContent=pub&&reg?"Create account":"Sign in";$("#sw").textContent=reg?"I already have an account":"Create an account";
-  $("#pw").autocomplete=pub&&reg?"new-password":"current-password";$("#err").textContent="";
+  $("#pw").autocomplete=pub&&reg?"new-password":"current-password";$("#err").textContent="";$("#err").classList.remove("ok");
 }
 $("#tp").onclick=()=>{role="public";ui()};$("#ta").onclick=()=>{role="admin";reg=false;ui()};
 $("#sw").onclick=()=>{reg=!reg;ui()};
@@ -78,8 +84,9 @@ $("#eye").onclick=()=>{const p=$("#pw"),s=p.type==="password";p.type=s?"text":"p
 $("#guest").onclick=async()=>{await Auth.guest();location.href=next||Auth.home("guest")};
 
 $("#f").onsubmit=async e=>{
-  e.preventDefault();const err=$("#err"),btn=$("#go");err.textContent="";
-  const email=$("#email").value.trim(),password=$("#pw").value,name=$("#name").value.trim(),phone="";
+  e.preventDefault();const err=$("#err"),btn=$("#go");err.textContent="";err.classList.remove("ok");
+  const email=$("#email").value.trim(),password=$("#pw").value,name=$("#name").value.trim();
+  let phone="";
   if(!/^\S+@\S+\.\S+$/.test(email)){err.textContent="Enter a valid email.";return}
   if(!password){err.textContent="Enter your password.";return}
   if(role==="public"&&reg){
@@ -91,6 +98,14 @@ $("#f").onsubmit=async e=>{
   btn.disabled=true;
   try{
     const me=role==="public"&&reg?await Auth.register({name,phone,email,password}):await Auth.login(role,{email,password,otp:$("#otp").value.trim()});
+    if(me.needsConfirmation){
+      err.classList.add("ok");
+      err.textContent="Account created! Check your email to confirm, then sign in.";
+      reg=false;
+      $("#go").textContent="Sign in";
+      $("#gName").hidden=$("#gPhone").hidden=true;
+      return;
+    }
     location.href=(role==="admin"?null:next)||Auth.home(me.role);
   }catch(x){
     if(x.mfa){$("#gOtp").hidden=false;$("#otp").focus()}

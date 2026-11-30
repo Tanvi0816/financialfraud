@@ -7,7 +7,6 @@
 <meta name="description" content="Got scammed? Call 1930, block your card and UPI, save evidence and file a complaint at cybercrime.gov.in. Guided steps for UPI, OTP, KYC, job, loan app, investment and digital arrest fraud.">
 <meta property="og:title" content="Report Cyber Fraud: Guided Helpline | CyberSafe West Delhi">
 <meta property="og:description" content="Call 1930 within the first hour. Follow the steps to block, report and recover.">
-<link rel="canonical" href="https://YOUR-DOMAIN/report-fraud.html">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -60,7 +59,7 @@ footer{padding:24px 0;color:var(--mute);font-size:.85rem}
 </head>
 <body>
 <header><div class="w"><b>CyberSafe West Delhi</b>
-<a href="Home.html">Home</a><a href="quiz.html">Quiz</a><a href="#report">Report</a><a href="#evidence">Evidence</a><a href="#police">Police</a><a href="#tools">Tools</a><a href="#alerts">Alerts</a></div></header>
+<a href="index.html">Home</a><a href="quiz.html">Quiz</a><a href="#report">Report</a><a href="#evidence">Evidence</a><a href="#police">Police</a><a href="#tools">Tools</a><a href="#alerts">Alerts</a><span id="hAuth" style="font-size:.86rem"></span></div></header>
 
 <div class="sos"><div class="w">
 <h1>Scammed just now? Act in the first hour.</h1>
@@ -102,8 +101,8 @@ footer{padding:24px 0;color:var(--mute);font-size:.85rem}
 <div><label for="f6">How did it start?</label><select id="f6"><option>Phone call</option><option>SMS</option><option>WhatsApp / Telegram</option><option>Website / app</option><option>Social media</option><option>Other</option></select></div>
 </div>
 <label for="f7">What happened, in your words</label><textarea id="f7"></textarea>
-<p><button class="p" id="mk">Make summary</button> <button id="cp">Copy</button> <button id="wa">Share on WhatsApp</button></p>
-<textarea id="out" readonly aria-label="Complaint summary"></textarea>
+<p><button class="p" id="mk">Make summary</button> <button id="cp">Copy</button> <button id="wa">Share on WhatsApp</button> <button class="p" id="saveRep">Save to Dashboard</button></p>
+<div id="repStatus" style="font-size:.88rem;margin:6px 0"></div>
 </section>
 
 <section id="police"><h2>Nearest cyber police</h2>
@@ -137,22 +136,24 @@ footer{padding:24px 0;color:var(--mute);font-size:.85rem}
 <p><button id="sh">Share this page on WhatsApp</button></p>
 </section>
 
+<section id="adminGate" style="display:none"><div class="c"><h2>Cybercell admin sign-in required</h2><p>Only verified Cybercell admins can publish or remove scam alerts.</p><p><a class="btn p" href="login.html?next=Helpline.html%23admin">Sign in as Admin →</a></p></div></section>
 <section id="admin"><h2>Cybercell admin: scam alerts</h2>
 <div class="c"><label for="a1">Title</label><input id="a1"><label for="a2">Severity</label><select id="a2"><option value="high">High</option><option value="mid">Medium</option><option value="low">Info</option></select>
-<label for="a3">Details</label><textarea id="a3"></textarea><p><button class="p" id="aa">Publish alert</button></p></div>
+<label for="a3">Details</label><textarea id="a3"></textarea><p><button class="p" id="aa">Publish alert</button></p><div id="aMsg" style="font-size:.88rem;margin-top:6px"></div></div>
 <div id="al2" style="margin-top:12px"></div>
 <label for="aj">Alerts JSON (export, or paste and import)</label><textarea id="aj"></textarea>
 <p><button id="ax">Export</button> <button id="ai">Import</button> <button id="lo">Log out</button></p>
-<p><small>Prototype only: alerts are stored in this browser. For a live site, connect a backend (see ALERTS_URL in the script).</small></p>
 </section>
 </main>
-<footer><div class="w">Awareness guide, not legal advice. In an emergency call 112. Admin: add #admin to the address.</div></footer>
+<footer><div class="w">Awareness guide, not legal advice. In an emergency call 112. <a href="login.html" style="color:inherit">Admin / Account sign in</a></div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
 <script>
 const $=s=>document.querySelector(s),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const st={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const ALERTS_URL="";            // e.g. "/alerts.json" served by your backend
-const ADMIN_PASS="change-me";   // demo only: replace with real server login
+// Alerts & auth powered by config.js + auth.js
 
 const TYPES=[
 {id:"upi",i:"₹",n:"UPI / payment fraud",b:"You paid or approved a collect request you did not expect, or a fake refund or QR code took your money.",x:["Report the UPI ID and number that received the money.","Never enter your UPI PIN to receive money."]},
@@ -208,20 +209,114 @@ if(x.href.includes("@")){s+=3;w.push("Contains @ to disguise the real address")}
 if(/(sbi|hdfc|icici|axis|paytm|phonepe|gpay|npci|kyc|income-?tax|irctc|aadhaar|upi)/.test(h)&&!/\.(gov|co|bank)\.in$|\.gov\.in$/.test(h)){s+=2;w.push("Brand or bank name on an unofficial domain")}
 }catch(e){s=5;w.push("Not a valid link")}show($("#ur"),s,w)};
 
-// alerts
+// header auth status
+function renderAuth(){
+  const h=$("#hAuth"),u=window.Auth&&Auth.user();
+  if(!h)return;
+  h.textContent="";
+  if(u&&u.role!=="guest"){
+    const b=mk("span",null,u.name+" ");
+    const lo=mk("a",null,"Sign out");lo.href="#";lo.style.textDecoration="underline";
+    lo.onclick=e=>{e.preventDefault();Auth.logout()};
+    h.append(b,lo);
+  }else{
+    const li=mk("a",null,"Sign in");li.href="login.html?next=Helpline.html";
+    h.append(li);
+  }
+}
+
+// save complaint summary to Supabase fraud_reports (or localStorage)
+$("#saveRep").onclick=async()=>{
+  $("#mk").click();
+  const sum=$("#out").value.trim(),stEl=$("#repStatus");
+  if(!sum){stEl.textContent="Generate a summary first.";return}
+  try{
+    const r=st.get("cs_reports",[]);
+    r.unshift({fraud_type:sel,summary:sum,created_at:new Date().toISOString()});
+    st.set("cs_reports",r.slice(0,20));
+  }catch(e){}
+  if(window.CS_CONFIG&&CS_CONFIG.MODE==="supabase"&&window.Auth){
+    try{
+      const u=Auth.user();
+      const uid=(u&&u.role!=="guest"&&u.id)?u.id:null;
+      const {data,error}=await Auth.db().from("fraud_reports").insert({user_id:uid,fraud_type:sel,summary:sum}).select("id").single();
+      if(error)throw error;
+      stEl.textContent="✅ Report summary saved (Ref #"+data.id+"). Keep your 1930 / cybercrime.gov.in acknowledgement too.";
+      return;
+    }catch(e){
+      stEl.textContent="Saved in this browser (cloud sync unavailable: "+(e.message||"offline")+").";
+      return;
+    }
+  }
+  stEl.textContent="✅ Report summary saved in this browser.";
+};
+
+// alerts (Supabase when MODE==="supabase", localStorage fallback)
 const SEED=[{t:"Digital arrest calls on the rise",s:"high",d:"Callers pose as CBI or customs officers. No agency arrests over video call. Hang up and call 1930.",at:"2026-10-20"},{t:"Fake electricity bill disconnection SMS",s:"mid",d:"Messages threaten disconnection tonight and ask you to call a number. Pay only via your official discom app.",at:"2026-10-18"}];
 let alerts=[];
-async function load(){if(ALERTS_URL){try{const r=await fetch(ALERTS_URL);alerts=await r.json();return}catch(e){}}alerts=st.get("cs_alerts",SEED)}
-function draw(box,admin){box.textContent="";if(!alerts.length)box.append(mk("p",null,"No active alerts."));alerts.forEach((a,i)=>{const e=mk("div","al "+(a.s==="mid"?"":a.s));e.append(mk("strong",null,a.t),mk("div",null,a.d),mk("small",null,a.at));if(admin){const b=mk("button",null,"Remove");b.onclick=()=>{alerts.splice(i,1);save()};e.append(document.createElement("br"),b)}box.append(e)})}
+const useSb=()=>window.CS_CONFIG&&CS_CONFIG.MODE==="supabase"&&window.Auth;
+async function load(){
+  if(useSb()){
+    try{
+      const {data,error}=await Auth.db().from("alerts").select("id,title,details,severity,created_at").eq("active",true).order("created_at",{ascending:false});
+      if(!error&&data){
+        alerts=data.map(a=>({id:a.id,t:a.title,d:a.details,s:a.severity,at:(a.created_at||"").slice(0,10)}));
+        if(alerts.length)return;
+      }
+    }catch(e){}
+  }
+  alerts=st.get("cs_alerts",SEED);
+}
+function draw(box,admin){
+  box.textContent="";
+  if(!alerts.length)box.append(mk("p",null,"No active alerts."));
+  alerts.forEach((a,i)=>{
+    const e=mk("div","al "+(a.s==="mid"?"":a.s));
+    e.append(mk("strong",null,a.t),mk("div",null,a.d),mk("small",null,a.at));
+    if(admin){
+      const b=mk("button",null,"Remove");
+      b.onclick=async()=>{
+        if(useSb()&&a.id&&Auth.can("alerts:write")){
+          try{await Auth.db().from("alerts").update({active:false}).eq("id",a.id)}catch(err){}
+        }
+        alerts.splice(i,1);save();
+      };
+      e.append(document.createElement("br"),b);
+    }
+    box.append(e);
+  });
+}
 function save(){st.set("cs_alerts",alerts);draw($("#al"),0);draw($("#al2"),1)}
-$("#aa").onclick=()=>{const t=$("#a1").value.trim(),d=$("#a3").value.trim();if(!t||!d)return;alerts.unshift({t,d,s:$("#a2").value,at:new Date().toISOString().slice(0,10)});$("#a1").value=$("#a3").value="";save()};
+$("#aa").onclick=async()=>{
+  const t=$("#a1").value.trim(),d=$("#a3").value.trim(),s=$("#a2").value,msg=$("#aMsg");
+  if(!t||!d)return;
+  const item={t,d,s,at:new Date().toISOString().slice(0,10)};
+  if(useSb()&&Auth.can("alerts:write")){
+    try{
+      const u=Auth.user();
+      const {data,error}=await Auth.db().from("alerts").insert({title:t,details:d,severity:s,published_by:u.id}).select("id").single();
+      if(error)throw error;
+      item.id=data.id;
+      msg.textContent="✅ Alert published to database.";
+    }catch(e){
+      msg.textContent="Saved locally (DB error: "+(e.message||"check permissions")+").";
+    }
+  }
+  alerts.unshift(item);$("#a1").value=$("#a3").value="";save();
+};
 $("#ax").onclick=()=>{$("#aj").value=JSON.stringify(alerts,null,1)};
 $("#ai").onclick=()=>{try{const v=JSON.parse($("#aj").value);if(Array.isArray(v)){alerts=v.map(a=>({t:String(a.t),d:String(a.d),s:["high","mid","low"].includes(a.s)?a.s:"mid",at:String(a.at||"")}));save()}}catch(e){alert("Invalid JSON")}};
-const ss={get(){try{return sessionStorage.getItem("cs_ok")}catch(e){return null}},set(){try{sessionStorage.setItem("cs_ok","1")}catch(e){}},del(){try{sessionStorage.removeItem("cs_ok")}catch(e){}}};
-function gate(){const on=location.hash==="#admin"&&(ss.get()==="1"||(prompt("Admin passcode")===ADMIN_PASS&&(ss.set(),true)));$("#admin").classList.toggle("on",!!on)}
-$("#lo").onclick=()=>{ss.del();location.hash="";gate()};addEventListener("hashchange",gate);
 
-types();steps();evid();clock();load().then(()=>{save();gate()});
+function gate(){
+  const isAdm=window.Auth&&Auth.can("alerts:write");
+  const wantAdm=location.hash==="#admin";
+  $("#admin").classList.toggle("on",!!isAdm);
+  $("#adminGate").style.display=(wantAdm&&!isAdm)?"block":"none";
+}
+$("#lo").onclick=()=>{if(window.Auth)Auth.logout();else{location.hash="";gate()}};
+addEventListener("hashchange",gate);
+
+renderAuth();types();steps();evid();clock();load().then(()=>{draw($("#al"),0);draw($("#al2"),1);gate()});
 </script>
 </body>
 </html>

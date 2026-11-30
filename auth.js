@@ -23,10 +23,12 @@
       wr("cs_users", [{ id: "u_admin", name: "Demo Admin", email: "admin@cybersafe.demo", role: "admin", salt: "demo", hash: await hash("Admin@12345", "demo") }]);
     },
     async login(role, b) {
-      await this.seed(); lockCheck();
-      const u = rd("cs_users", []).find(x => x.email === b.email.trim().toLowerCase() && x.role === role);
-      if (!u || u.hash !== await hash(b.password, u.salt)) { fail(); throw new Error(BAD); }
-      return { id: u.id, name: u.name, role: u.role };
+      const { data, error } = await this.c().auth.signInWithPassword({ email: b.email, password: b.password });
+      if (error) throw new Error(error.message || BAD);
+      const { data: p, error: pe } = await this.c().from("profiles").select("name,role").eq("id", data.user.id).single();
+      if (pe || !p) { await this.c().auth.signOut(); throw new Error(pe ? "Profile error: " + pe.message : "No profile row found for this user."); }
+      if (p.role !== role) { await this.c().auth.signOut(); throw new Error("Account role is '" + p.role + "', not '" + role + "'."); }
+      return { id: data.user.id, name: p.name, role: p.role };
     },
     async register(b) {
       await this.seed();
@@ -53,7 +55,8 @@
     async register(b) { // role is set to "public" by a database trigger, never by the client
       const { data, error } = await this.c().auth.signUp({ email: b.email, password: b.password, options: { data: { name: b.name, phone: b.phone } } });
       if (error) throw new Error(error.message);
-      return { id: data.user && data.user.id, name: b.name, role: "public" };
+      const needsConfirmation = !!(data.user && !data.session);
+      return { id: data.user && data.user.id, name: b.name, role: "public", needsConfirmation };
     },
     async logout() { await this.c().auth.signOut(); }
   };
@@ -79,7 +82,11 @@
   };
 
   const A = { local: Local, supabase: Sb, api: Api }[C.MODE];
-  const save = u => { wr(K, { ...u, exp: Date.now() + (u.role === "admin" ? 2 : 168) * 3600000 }); return u; };
+  const save = u => {
+    if (u && u.needsConfirmation) return u;
+    wr(K, { ...u, exp: Date.now() + (u.role === "admin" ? 2 : 168) * 3600000 });
+    return u;
+  };
   const feats = r => r ? [...(C.FEATURES[r] || []), ...feats(C.INHERIT[r])] : [];
 
   const Auth = {
@@ -94,7 +101,7 @@
     /* Put at the top of any protected page:  const me = Auth.guard(["admin"]); */
     guard(roles) {
       const u = this.user();
-      if (!u || !roles.includes(u.role)) { location.replace(C.REDIRECT.login + "?next=" + encodeURIComponent(location.pathname.split("/").pop())); return null; }
+      if (!u || !roles.includes(u.role)) { location.replace(C.REDIRECT.login + "?next=" + encodeURIComponent(location.pathname.split("/").pop() + location.hash)); return null; }
       return u;
     },
     /* fetch() for your API with cookies attached, for dashboards, alerts, quiz results */

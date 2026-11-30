@@ -1,31 +1,72 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CyberSafe Quiz</title>
+<title>CyberSafe Quiz | CyberSafe Delhi</title>
 <style>
-body{font-family:system-ui;max-width:640px;margin:0 auto;padding:20px;background:#f4f7fc;color:#0f1b33}
+body{font-family:system-ui,-apple-system,sans-serif;max-width:720px;margin:0 auto;padding:16px 20px 40px;background:#f4f7fc;color:#0f1b33;line-height:1.5}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0 18px;border-bottom:1px solid #dbe4f5;margin-bottom:20px}
+header b{margin-right:auto;font-size:1.05rem}
+header a{color:#1d4ed8;text-decoration:none;font-weight:600;font-size:.92rem}
+header a:hover{text-decoration:underline}
+.usr{font-size:.86rem;color:#475569}
 button{font:inherit;cursor:pointer}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;transition:.15s}
+.opt:hover:not(:disabled){border-color:#2563eb;background:#f8fbff}
 .ok{background:#dcfce7;border-color:#16a34a}.bad{background:#fee2e2;border-color:#ef4444}
-.pri{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 18px;margin-top:10px}
-#bar{height:8px;background:#dbe4f5;border-radius:9px}#fill{height:100%;width:0;background:#2563eb;border-radius:9px;transition:.3s}
-#exp{margin-top:10px;padding:10px;background:#eef4ff;border-radius:8px;display:none}
+.pri{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 18px;margin-top:10px;text-decoration:none;display:inline-block}
+.sec{background:#e2e8f0;color:#0f1b33;border:0;border-radius:8px;padding:10px 18px;margin-top:10px;text-decoration:none;display:inline-block}
+#bar{height:8px;background:#dbe4f5;border-radius:9px;overflow:hidden}#fill{height:100%;width:0;background:#2563eb;border-radius:9px;transition:.3s}
+#exp{margin-top:10px;padding:12px;background:#eef4ff;border-radius:8px;display:none}
+.save-msg{margin:12px 0;padding:10px 12px;border-radius:8px;background:#eef4ff;font-size:.9rem}
+.cat-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e2e8f0}
 </style></head><body>
-<h1>🛡️ CyberSafe Quiz</h1><div id="app">Loading…</div>
+<header>
+  <b>🛡️ CyberSafe Quiz</b>
+  <a href="index.html">Home</a>
+  <a href="Helpline.html">Helpline</a>
+  <span class="usr" id="uStatus"></span>
+</header>
+<div id="app">Loading…</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
 <script>
 let DATA, qs=[], i=0, score=0, locked=false, cat=null, byCat={};
 const app=document.getElementById('app');
 
+function renderUser(){
+  const u=window.Auth&&Auth.user();
+  const el=document.getElementById('uStatus');
+  if(u&&u.role!=='guest'){
+    el.innerHTML=`Signed in as <b>${esc(u.name)}</b> · <a href="#" id="lo">Sign out</a>`;
+    document.getElementById('lo').onclick=e=>{e.preventDefault();Auth.logout()};
+  }else{
+    el.innerHTML=`<a href="login.html?next=quiz.html">Sign in to save scores</a>`;
+  }
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+renderUser();
+
 fetch('cybersafe_delhi_quiz_assessment.json')
-  .then(r=>r.json()).then(d=>{DATA=d;menu()})
-  .catch(()=>app.textContent='Could not load quiz file. Run on a server, not file://');
+  .then(r=>r.json()).then(d=>{
+    DATA=d;
+    const reqCat=new URLSearchParams(location.search).get('cat');
+    if(reqCat&&(reqCat==='all'||DATA.categories.some(c=>c.id===reqCat))){
+      start(reqCat);
+    }else{
+      menu();
+    }
+  })
+  .catch(()=>{app.textContent='Could not load quiz file. Run on a local or web server (not file://).'});
 
 function menu(){
   app.innerHTML='<h3>Choose a category</h3>'+
-   DATA.categories.map(c=>`<button class="opt" onclick="start('${c.id}')">${c.name} (20 questions)</button>`).join('')+
-   '<button class="opt" onclick="start(\'all\')">🎯 Full assessment (all categories)</button>';
+   DATA.categories.map(c=>`<button class="opt" onclick="start('${esc(c.id)}')">${esc(c.name)} (${c.totalQuestions||20} questions)</button>`).join('')+
+   '<button class="opt" onclick="start(\'all\')">🎯 Full assessment (all 120 questions)</button>';
 }
-function flat(c){ // basic -> moderate -> advanced
+function flat(c){
   return ['basic','moderate','advanced'].flatMap(s=>c.stages[s].questions);
 }
 function start(id){
@@ -36,9 +77,9 @@ function start(id){
 function show(){
   locked=false; const q=qs[i];
   app.innerHTML=`<div id="bar"><div id="fill" style="width:${i/qs.length*100}%"></div></div>
-  <p>Question ${i+1} of ${qs.length} · Score ${score} · ${q.stage}</p>
-  <h3>${q.question}</h3>`+
-  q.options.map(o=>`<button class="opt" data-id="${o.id}" onclick="pick('${o.id}')">${o.id}. ${o.text}</button>`).join('')+
+  <p>Question ${i+1} of ${qs.length} · Score ${score} · <b>${esc(q.stage)}</b></p>
+  <h3>${esc(q.question)}</h3>`+
+  q.options.map(o=>`<button class="opt" data-id="${esc(o.id)}" onclick="pick('${esc(o.id)}')">${esc(o.id)}. ${esc(o.text)}</button>`).join('')+
   '<div id="exp"></div><button class="pri" id="nx" style="display:none" onclick="next()">Next →</button>';
 }
 function pick(id){
@@ -56,11 +97,40 @@ function pick(id){
   document.getElementById('nx').style.display='inline-block';
 }
 function next(){ i++; i<qs.length?show():result(); }
+
+async function saveAttempt(pct, lvl){
+  const entry={category:cat,score,total:qs.length,pct,risk_level:lvl,created_at:new Date().toISOString()};
+  try{
+    const hist=JSON.parse(localStorage.getItem('cs_quiz_history')||'[]');
+    hist.unshift(entry);
+    localStorage.setItem('cs_quiz_history',JSON.stringify(hist.slice(0,20)));
+  }catch(e){}
+  const msg=document.getElementById('saveMsg');
+  if(window.Auth&&Auth.can('quiz:save')&&window.CS_CONFIG.MODE==='supabase'){
+    try{
+      const u=Auth.user();
+      const {error}=await Auth.db().from('quiz_attempts').insert({user_id:u.id,category:cat,score,total:qs.length,risk_level:lvl});
+      if(error) throw error;
+      msg.textContent='✅ Score saved to your CyberSafe account.';
+    }catch(e){
+      msg.textContent='Saved locally in this browser (could not sync to cloud: '+(e.message||'offline')+').';
+    }
+  }else{
+    msg.innerHTML='Saved in this browser. <a href="login.html?next=quiz.html">Sign in</a> to sync your progress to your account.';
+  }
+}
+
 function result(){
   const pct=Math.round(score/qs.length*100);
   const lvl=DATA.assessment_config.scoring.risk_levels.find(r=>pct>=r.min_percentage&&pct<=r.max_percentage).label;
-  app.innerHTML=`<h2>${score}/${qs.length} (${pct}%)</h2><h3>${lvl}</h3>`+
-   Object.entries(byCat).map(([k,v])=>`<p>${k}: ${Math.round(v.c/v.t*100)}%</p>`).join('')+
-   '<button class="pri" onclick="start(cat)">Retry</button> <button class="pri" onclick="menu()">Home</button> <a href="Home.html">Back to site</a>';
+  app.innerHTML=`<h2>${score}/${qs.length} (${pct}%)</h2><h3>${esc(lvl)}</h3>
+   <div id="saveMsg" class="save-msg">Saving score…</div>`+
+   Object.entries(byCat).map(([k,v])=>`<div class="cat-row"><span>${esc(k)}</span><b>${v.c}/${v.t} (${Math.round(v.c/v.t*100)}%)</b></div>`).join('')+
+   `<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+     <button class="pri" onclick="start('${esc(cat)}')">Retry</button>
+     <button class="sec" onclick="menu()">All Categories</button>
+     <a class="sec" href="index.html">Back to Home</a>
+   </div>`;
+  saveAttempt(pct, lvl);
 }
 </script></body></html>
